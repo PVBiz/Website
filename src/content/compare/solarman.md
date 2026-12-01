@@ -4,7 +4,7 @@ integration: solarman
 relationship: complement
 title: 'Solarman alerts and remote monitoring: PVBiz compared'
 answer: 'Solarman is the data-logger cloud behind many inverter brands, with the free Solarman Smart app for homeowners and Solarman Business for installers. PVBiz reads your plant from Solarman through a read-only share and adds alerts at thresholds you set, Telegram and WhatsApp delivery, a 7-day forecast and other cloud platforms in the same app.'
-description: 'PVBiz vs Solarman Smart and Solarman Business: what each does, alert channels and thresholds, reports, and how PVBiz reads a Solarman plant read-only.'
+description: 'Solarman Smart and Business compared with PVBiz: alerts at thresholds you set by Telegram or WhatsApp, a 7-day forecast, read through a read-only share.'
 rows:
   - feature: What it is
     pvbiz: Independent monitoring, alerts and analysis app. Reads Solarman plants through a share, plus 15 other brands and platforms.

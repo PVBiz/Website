@@ -4,7 +4,7 @@ integration: solar-assistant
 relationship: complement
 title: 'Solar Assistant alerts and remote monitoring: PVBiz compared'
 answer: 'Solar Assistant is local monitoring software on a small Raspberry Pi or Orange Pi device wired to your inverter, bought once with no monthly fee. PVBiz is a cloud app that can read a Solar Assistant site you share with it, and adds push, Telegram and WhatsApp alerts, cloud history, a 7-day forecast and plants on other brands in one place. They work together.'
-description: 'PVBiz and Solar Assistant: a local monitoring device and a cloud app that reads it. What each does, alerts, prices and why many owners use both.'
+description: 'Add remote alerts to Solar Assistant: PVBiz reads your shared site and sends push, Telegram and WhatsApp alerts, with cloud history and a 7-day forecast.'
 rows:
   - feature: What it is
     pvbiz: Cloud monitoring, alerts and analysis app. Reads a Solar Assistant site through a share, plus 15 other brands and platforms.

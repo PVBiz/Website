@@ -4,7 +4,7 @@ integration: sunsynk
 relationship: complement
 title: 'Sunsynk Connect alerts and remote monitoring: PVBiz compared'
 answer: "Sunsynk Connect is Sunsynk's own free app for Sunsynk inverters. PVBiz is an independent app that reads your plant from the same Sunsynk cloud and adds alerts at thresholds you set, Telegram and WhatsApp delivery, a 7-day forecast and other inverter brands in one place. Most people keep Sunsynk Connect and add PVBiz on top."
-description: "PVBiz vs Sunsynk Connect: Sunsynk's free app compared with PVBiz for alerts you can set, Telegram and WhatsApp delivery, forecasting and mixed-brand homes."
+description: "Sunsynk Connect compared with PVBiz: keep Sunsynk's free app and add alerts at thresholds you set by Telegram or WhatsApp, a forecast and other brands."
 rows:
   - feature: What it is
     pvbiz: Independent monitoring, alerts and analysis app. Reads Sunsynk plants from the Sunsynk cloud, plus 15 other inverter brands and platforms.
