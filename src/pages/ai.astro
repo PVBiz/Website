@@ -38,7 +38,7 @@ const faq = [
 const howTo = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
-  name: 'Connect PVBiz to Claude or ChatGPT',
+  name: 'Connect PVBiz to Claude, ChatGPT or Grok',
   url: `${SITE}/ai/`,
   step: [
     { '@type': 'HowToStep', text: 'Your Organisation Admin turns on AI & API access in PVBiz.' },
@@ -49,8 +49,8 @@ const howTo = {
 ---
 
 <Base
-  title="Connect PVBiz to Claude, ChatGPT and Claude Code"
-  description="Ask Claude, ChatGPT or Claude Code about your solar plants. Read-only access to PVBiz data, switched on by your Organisation Admin."
+  title="Connect PVBiz to Claude, ChatGPT, Grok and Claude Code"
+  description="Ask Claude, ChatGPT, Grok or Claude Code about your solar plants. Read-only access to PVBiz data, switched on by your Organisation Admin."
   path="/ai/"
   noindex={!LIVE}
   jsonLd={[howTo, breadcrumbs([{ name: 'AI tools', path: '/ai/' }])]}
@@ -65,7 +65,7 @@ const howTo = {
       </ol>
       <h1>Ask your AI assistant about your solar fleet.</h1>
       <p class="answer">
-        Connect Claude, ChatGPT or Claude Code to PVBiz and ask in plain language, for example
+        Connect Claude, ChatGPT, Grok or Claude Code to PVBiz and ask in plain language, for example
         "Which plants produced less than expected last week?" The AI reads your PVBiz data and
         answers in its own chat. It can only read: it cannot change anything in PVBiz.
       </p>
@@ -121,7 +121,7 @@ const howTo = {
           Claude, ChatGPT
         </text>
         <text class="flow-sub" x="96" y="76" text-anchor="middle">
-          or Claude Code
+          Grok or Claude Code
         </text>
         <path class="flow-line" d="M195 60 H 262"></path>
         <path class="flow-head" d="M262 54 L 272 60 L 262 66 Z"></path>
@@ -163,7 +163,7 @@ const howTo = {
           </div>
         </article>
         <article class="panel">
-          <h3>Connector in Claude or ChatGPT</h3>
+          <h3>Connector in Claude, ChatGPT or Grok</h3>
           <p>
             Paste the PVBiz address once as a custom connector, sign in and allow. On a Team or
             Enterprise plan an owner adds it once for everyone.
@@ -174,6 +174,9 @@ const howTo = {
             </a>
             <a class="text-link" href="#chatgpt">
               ChatGPT
+            </a>
+            <a class="text-link" href="#grok">
+              Grok
             </a>
           </div>
         </article>
@@ -253,6 +256,24 @@ claude plugin install pvbiz@pvbiz</code></pre>
           <li>Sign in to PVBiz if asked, then choose Allow.</li>
         </ol>
 
+        <h2 id="grok">Grok (grok.com and the Grok apps)</h2>
+        <ol>
+          <li>In Grok, open Connectors and choose New Connector, then Custom.</li>
+          <li>
+            Paste <code>{MCP_URL}</code> as the server address.
+          </li>
+          <li>Choose to sign in. PVBiz opens in your browser.</li>
+          <li>
+            Sign in to PVBiz if asked, check what Grok will be able to read, then choose Allow.
+          </li>
+        </ol>
+        <p>
+          On Grok Business or Enterprise, a team admin adds the connector first: in the xAI console,
+          open Connectors, choose Add Connector, then Other, and enter the address above. Members
+          then find PVBiz among the team's connectors in Grok and connect with their own PVBiz
+          account.
+        </p>
+
         <h2 id="api-keys">API keys and other MCP clients</h2>
         <p>
           An API key suits scripts and tools that cannot open a browser. It gives the same read-only
@@ -268,7 +289,9 @@ claude plugin install pvbiz@pvbiz</code></pre>
         <pre class="codeblock"><code>Authorization: Bearer pvbiz_…</code></pre>
         <p>
           Any MCP client that supports remote servers over HTTP can connect the same way, with
-          sign-in (OAuth) or an API key.
+          sign-in (OAuth) or an API key. In the OpenAI or xAI Responses API, add PVBiz as a remote
+          MCP tool with the address above as <code>server_url</code> and your key as
+          <code>authorization</code>.
         </p>
 
         <h2 id="what-it-reads">What the AI can read</h2>
