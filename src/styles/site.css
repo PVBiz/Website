@@ -1623,6 +1623,8 @@ ol {
 }
 
 .prose p + p,
+.prose ul + p,
+.prose ol + p,
 .prose ul,
 .prose ol {
   margin-top: 1em;
@@ -1639,6 +1641,125 @@ ol {
 
 .prose strong {
   color: var(--ink);
+}
+
+.prose code,
+.codeblock {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.prose code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.codeblock {
+  max-width: 760px;
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--hair);
+  border-radius: var(--radius);
+  background: var(--paper-2);
+  color: var(--ink);
+  white-space: pre;
+}
+
+.codeblock code {
+  padding: 0;
+  background: none;
+}
+
+/* ---------- AI tools page ---------- */
+.flow {
+  display: none;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  margin: 0 0 2rem;
+}
+
+@media (min-width: 600px) {
+  .flow {
+    display: block;
+  }
+}
+
+.flow-box {
+  fill: var(--paper);
+  stroke: var(--hair-strong);
+  stroke-width: 1.5;
+}
+
+.flow-pvbiz {
+  fill: var(--amber-soft);
+  stroke: var(--amber-ink);
+}
+
+.flow-line {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 2;
+}
+
+.flow-head {
+  fill: var(--ink-3);
+}
+
+.flow-label {
+  fill: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.flow-sub,
+.flow-note {
+  fill: var(--ink-3);
+  font-size: 12px;
+}
+
+.ways {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 800px) {
+  .ways {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  .ways {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.ways .panel h3 {
+  margin-top: 0.75rem;
+  font-size: var(--t-lg);
+}
+
+.ways .panel-cta {
+  padding-top: 1.25rem;
+}
+
+.ways .tag {
+  align-self: flex-start;
+}
+
+.tag-muted {
+  background: var(--paper-2);
+  color: var(--ink-2);
+}
+
+.section-foot {
+  margin-top: 1.5rem;
+  color: var(--ink-2);
 }
 
 .plain-list {
