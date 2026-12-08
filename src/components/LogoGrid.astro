@@ -1,6 +1,19 @@
 ---
+import { getCollection } from 'astro:content';
 import { brandLinks } from '../data/links';
-const brands = await brandLinks();
+
+interface Props {
+  /** Show only the brands a homeowner can connect (hides installerOnly brand pages). */
+  homeowner?: boolean;
+}
+
+const { homeowner = false } = Astro.props;
+const installerOnly = homeowner
+  ? new Set(
+      (await getCollection('integrations')).filter((e) => e.data.installerOnly).map((e) => e.id)
+    )
+  : new Set<string>();
+const brands = (await brandLinks()).filter((b) => !installerOnly.has(b.slug));
 ---
 
 <ul class="logo-grid">

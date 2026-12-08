@@ -5,8 +5,8 @@ logo: /img/brands/sungrow.svg
 logoWidth: 120
 logoHeight: 36
 answer: 'PVBiz reads inverter solar, AC and meter figures from Sungrow iSolarCloud about every five minutes and refreshes solar totals hourly, read-only, on the PVBiz Installer Platform.'
-description: Sungrow monitoring on the PVBiz Installer Platform. Connect iSolarCloud for inverter, MPPT and meter data and history. No load or battery data.
-connectionMethod: Add iSolarCloud OpenAPI credentials (region, App Key, Secret Key) and your iSolarCloud login under Integrations on the PVBiz Installer Platform. Available on the PVBiz Installer Platform today.
+description: Sungrow monitoring on the PVBiz Installer Platform. Connect iSolarCloud for inverter, MPPT and meter data and history.
+connectionMethod: Add iSolarCloud OpenAPI credentials (region, App Key, Secret Key) and your iSolarCloud login under Integrations on the PVBiz Installer Platform. Available on the PVBiz Installer Platform.
 steps:
   - title: Gather your iSolarCloud details
     body: You need your iSolarCloud region (International, Europe, Australia or China), an App Key and Secret Key for the iSolarCloud OpenAPI, and your iSolarCloud user email or username and password. The app's connect screen shows where to find the key and secret.
@@ -22,44 +22,43 @@ dataRead:
   - metric: Grid meter
     detail: If a meter is installed, grid power, frequency, import and export.
   - metric: History and totals
-    detail: Solar by day, month and year; import, export and load only where a meter provides them. Hourly refresh, backfilled from the install date.
+    detail: Solar by day, month and year, plus import and export where a meter is installed. Hourly refresh, backfilled from the install date.
 control: false
 alerts:
-  - Inverter offline and plant offline, with status taken from the device fault status
+  - Inverter offline and plant offline
   - Communication failure when no data arrives
   - Thresholds on the solar, grid and temperature metrics PVBiz reads
 limits:
-  - Sungrow has no load or battery data in PVBiz. Only solar and, where a meter is fitted, grid figures are read, so there are no battery alerts or consumption figures.
-  - Import, export and load totals exist only where a meter reports them.
-  - Today's figures are not in the historical pull, which excludes the current day.
-  - Sungrow supplies no collection timestamp with the readings.
-  - Connecting needs more than a login, because an App Key and Secret Key are required as well as your user credentials.
-  - PVBiz is read-only on Sungrow, and PVBiz raises alerts only from its own rules because Sungrow's alarms are not pulled in.
-  - Available on the PVBiz Installer Platform today. Homeowner subscriptions do not include Sungrow at the moment.
+  - Connecting needs your iSolarCloud region, an App Key and a Secret Key, as well as your user credentials.
+  - PVBiz is read-only on Sungrow.
+  - Alerts come from PVBiz rules evaluated on the readings.
+  - Available on the PVBiz Installer Platform.
 faq:
-  - q: Does PVBiz show battery or home load for Sungrow?
-    a: No. For Sungrow, PVBiz reads inverter and string data, plus grid figures where a meter is installed, but not load or battery.
   - q: What do I need to connect Sungrow iSolarCloud?
     a: Your iSolarCloud region, an App Key and Secret Key, and your iSolarCloud user login. The app's connect screen shows where to find the key and secret.
-  - q: Can I connect Sungrow as a homeowner?
-    a: Sungrow is available on the PVBiz Installer Platform today. Homeowner subscriptions do not include it at the moment.
+  - q: Where is Sungrow available?
+    a: Sungrow is available on the PVBiz Installer Platform, where installers and O&M teams monitor mixed-brand fleets.
 updated: 2026-11-11
 ---
 
-Sungrow connects through the iSolarCloud OpenAPI, which means five values rather than a simple login: the region of your account (International, Europe, Australia or China), an App Key, a Secret Key, and your iSolarCloud user email or username and password. PVBiz stores all five encrypted. The app's connect screen shows where to find the key and secret. Sungrow is available on the PVBiz Installer Platform today, which is where installers and O&M teams monitor mixed-brand fleets. Homeowner subscriptions do not currently include it.
+Sungrow connects through the iSolarCloud OpenAPI, which means five values rather than a simple login: the region of your account (International, Europe, Australia or China), an App Key, a Secret Key, and your iSolarCloud user email or username and password. PVBiz stores all five encrypted and never shows them again. The app's connect screen shows where to find the key and secret. Sungrow is available on the PVBiz Installer Platform, which is where installers and O&M teams monitor mixed-brand fleets.
+
+## Connecting
+
+On the PVBiz Installer Platform choose Integrations, add Sungrow iSolarCloud and enter the five values. You then choose which plants to sync. PVBiz discovers the plants and devices and runs a first sync that backfills solar totals from each plant's install date. When the first sync has finished, you can switch on alerts for the whole fleet.
 
 ## What PVBiz reads
 
 PVBiz reads from the inverter: DC and AC power, today's and total yield, frequency, air temperature, and per-phase voltage and current. For strings it reads MPPT voltage and current, with power calculated as voltage times current. Where a grid meter is installed, PVBiz overlays grid power, frequency, import and export. Readings poll about every five minutes. Totals are refreshed hourly.
 
-## What Sungrow does not give PVBiz
-
-Be clear before you connect: there is no load or battery data for Sungrow. Load power is not requested and every battery field is empty, so you will not see consumption, battery state of charge or battery alerts. Import, export and load totals appear only where a meter provides them, and otherwise stay blank rather than being shown as zero. Sungrow also gives no collection timestamp with the readings.
-
 ## History
 
-Totals backfill from each plant's install date, with a floor of 2015. Ordinary runs pull the last 30 days of daily values, and the historical pull excludes the current day.
+Solar totals are kept by day, month and year, and they backfill from each plant's install date. Where a meter is installed, import and export totals are kept as well. Totals are refreshed hourly, so the history stays current without any action from you.
 
 ## Alerts
 
-PVBiz's own rules give inverter offline, plant offline and communication failure, with status taken from the device's fault status, plus thresholds on the solar, grid and temperature metrics above. Sungrow's own alarm list is not imported. PVBiz is read-only on Sungrow; Sunsynk is the only brand where it can change settings.
+PVBiz's own rules give inverter offline, plant offline and communication failure, plus thresholds on the solar, grid and temperature metrics above. You can switch the alerts on for the whole fleet once the first sync has run, and add your own thresholds on top.
+
+## Before you connect
+
+Have your iSolarCloud region, App Key, Secret Key and iSolarCloud login to hand before you start. The app's connect screen shows where to find the key and secret. PVBiz is read-only on Sungrow: it monitors, alerts and reports, and does not change inverter settings. Sunsynk is the only brand where PVBiz can change settings.

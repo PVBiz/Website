@@ -13,7 +13,7 @@ rows:
     pvbiz: R55 a month or R549 a year for up to two plants, every feature included. 7-day free trial. Installer fleets priced per fleet.
     them: Solarman Smart is free on the App Store. No price is published for Solarman Business; Solarman's site offers a contact form.
   - feature: Inverter brands
-    pvbiz: 16 brands and platforms, including Solarman, side by side in one app.
+    pvbiz: 17 brands and platforms, including Solarman, side by side in one app.
     them: Any inverter fitted with a Solarman data logger. Solarman states 190+ inverter brands.
   - feature: Live data
     pvbiz: Solar, load, battery and grid about every five minutes, with energy totals refreshed hourly.

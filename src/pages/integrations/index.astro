@@ -28,12 +28,11 @@ const CONNECT: Record<string, string> = {
     'Your LuxPower portal username and password. An installer login or the homeowner’s own login both work.',
   'sol-ark':
     'Your Sol-Ark Cloud username and password. Monitoring only: realtime readings, history and energy totals.',
-  solaredge:
-    'The monitoring portal email and password used at monitoring.solaredge.com. SolarEdge API keys were retired on 2026-11-01 and are not used.',
+  solaredge: 'The monitoring portal email and password used at monitoring.solaredge.com.',
   'huawei-fusionsolar':
     'A FusionSolar username and password, added on the PVBiz Installer Platform. Available on the Installer Platform today.',
   goodwe:
-    'A GoodWe SEMS email and password, added on the PVBiz Installer Platform. PV-only monitoring. Available on the Installer Platform today.',
+    'A GoodWe SEMS email and password, added on the PVBiz Installer Platform. Available on the Installer Platform today.',
   sungrow:
     'An iSolarCloud region, App Key, Secret Key and your iSolarCloud login, added on the PVBiz Installer Platform. Available on the Installer Platform today.',
   atess:
@@ -42,6 +41,7 @@ const CONNECT: Record<string, string> = {
     'A VRM access token (Preferences, Integrations, Access tokens in the VRM portal). Monitoring only.',
   'canadian-solar':
     'A Canadian Solar SmartEnergy Portal (EU) username and password, added on the PVBiz Installer Platform. Available on the Installer Platform today.',
+  sma: 'An SMA ID email and password without two-factor sign-in, for plants on Sunny Portal powered by ennexOS, added on the PVBiz Installer Platform. Monitoring only. Available on the Installer Platform today.',
 };
 
 const FAQ = [
@@ -55,7 +55,7 @@ const FAQ = [
   },
   {
     q: 'Can I mix brands in one subscription?',
-    a: `Yes. A homeowner subscription covers two plants on any of the 16 supported brands and platforms, and the Installer Platform puts a whole mixed fleet in one view: ${BRAND_NAMES}.`,
+    a: `Yes. A homeowner subscription covers two plants on any of the 10 brands and platforms homeowners can connect, and the Installer Platform puts a whole mixed fleet on all 17 in one view: ${BRAND_NAMES}.`,
   },
   {
     q: 'My brand is not listed. Can you add it?',
@@ -65,8 +65,8 @@ const FAQ = [
 ---
 
 <Base
-  title="Integrations - 16 inverter brands and platforms PVBiz monitors"
-  description="PVBiz connects to 16 inverter brands and platforms, including Sunsynk, Deye, Solis, Huawei and SolarEdge. See how each connects and what data is read."
+  title="Integrations - 17 inverter brands and platforms PVBiz monitors"
+  description="PVBiz connects to 17 inverter brands and platforms, including Sunsynk, Deye, Solis, Huawei and SolarEdge. See how each connects and what data is read."
   path="/integrations/"
   jsonLd={[
     {
@@ -92,9 +92,9 @@ const FAQ = [
         </li>
         <li>Integrations</li>
       </ol>
-      <h1>16 inverter brands and platforms, one app.</h1>
+      <h1>17 inverter brands and platforms, one app.</h1>
       <p class="answer">
-        PVBiz monitors solar plants on 16 inverter brands and platforms through read-only sharing on
+        PVBiz monitors solar plants on 17 inverter brands and platforms through read-only sharing on
         the manufacturer's own cloud or your own portal login. No hardware, and inverter settings
         change only on Sunsynk, only if you allow it. From R55 a month for up to two plants.
       </p>

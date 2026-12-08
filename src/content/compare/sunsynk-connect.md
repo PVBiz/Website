@@ -13,7 +13,7 @@ rows:
     pvbiz: R55 a month or R549 a year for up to two plants, every feature included. 7-day free trial.
     them: Free. The App Store listing shows no in-app purchases.
   - feature: Inverter brands
-    pvbiz: 16 brands and platforms, side by side in one app.
+    pvbiz: 17 brands and platforms, side by side in one app.
     them: Sunsynk equipment.
   - feature: Live data
     pvbiz: Solar, battery, grid and load about every five minutes, plus per-string MPPT figures, battery temperature and per-phase grid readings.

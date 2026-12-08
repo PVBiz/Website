@@ -32,9 +32,9 @@ alerts:
   - Communication failure when no data arrives
   - Thresholds on the metrics Deye reports, including temperatures, generator power and essential load
 limits:
-  - PVBiz is read-only on Deye. It cannot change inverter settings.
-  - Deye does not report a plant status, plant time zone or master-inverter flag to PVBiz, so those are worked out from the readings.
-  - PVBiz does not publish a first-connect history depth for Deye. It refreshes recent days regularly and a daily check refills missing days from roughly the last year.
+  - PVBiz is read-only on Deye.
+  - Share the plant from Deye Cloud with the PVBiz account shown in the app, or add your own Deye developer app credentials.
+  - Available to homeowners today.
 faq:
   - q: Should I share my Deye plant or add my own credentials?
     a: Sharing means PVBiz never holds your password and needs only your Station ID plus a PVBiz administrator's approval. Your own developer app details add the plant straight away if your login already lists it. Both are read-only.
@@ -47,6 +47,10 @@ updated: 2026-11-12
 
 Deye plants are read through Deye Cloud, the same service behind the Deye app. PVBiz offers two ways in, and which suits you depends on how much you want to hand over. Sharing the plant with the PVBiz account shown in the app means PVBiz holds none of your credentials. Adding your own developer app credentials, which are an App ID and App Secret plus your account email and password, lets a plant be added immediately if your login already lists it. Either way the connection is read-only.
 
+## Connecting Deye
+
+To share, open the plant in Deye Cloud, choose Settings, then Sharing, and share it with the PVBiz account shown in the app. Then enter your Station ID. A PVBiz administrator approves a shared plant. To use your own app details instead, enter the App ID, App Secret, your account email and password, and a Company ID only if you have one. Leave it blank for a personal account. Credentials you type are stored encrypted and never shown again. Once the first sync completes the plant shows its readings, and the default rules cover grid loss, low battery and inverter faults.
+
 ## What PVBiz reads
 
 PVBiz builds a plant-level snapshot of solar power, load, battery power and state of charge, battery voltage and grid power, along with today's generation, consumption, import, export, charge and discharge. For each inverter it adds AC and DC temperature, battery temperature, generator power, essential (UPS) power, grid frequency and grid status. These are polled about every five minutes, and energy totals are refreshed every hour. Totals cover solar, load, export, import, charge and discharge.
@@ -57,8 +61,8 @@ All the standard PVBiz alerts run on Deye: grid disconnected and restored, low b
 
 ## Strings and phases
 
-PVBiz reads every Deye inverter's MPPT strings separately, so a string that is shaded, soiled or disconnected stands out against the others. On three-phase models it reads grid voltage, current and power on each phase, and load per phase, which makes an unbalanced or missing phase easy to spot. Deye does not hand PVBiz a plant status, a plant time zone or a master-inverter flag, so PVBiz works them out from the readings.
+PVBiz reads every Deye inverter's MPPT strings separately, so a string that is shaded, soiled or disconnected stands out against the others. On three-phase models it reads grid voltage, current and power on each phase, and load per phase, which makes an unbalanced or missing phase easy to spot.
 
 ## History
 
-Normal syncs refresh recent days, and a daily check looks back roughly a year for days that are missing and refetches them. We do not state how far back the very first sync reaches for Deye, because that depth is not confirmed. PVBiz cannot change anything on a Deye inverter; for control, Sunsynk is the only supported brand.
+Daily, monthly and yearly energy for solar, load, import, export, charge and discharge is refreshed hourly. PVBiz is read-only on Deye, and Sunsynk is the only supported brand where it can change inverter settings.

@@ -30,43 +30,38 @@ controlNote: PVBiz offers monitoring only on Victron VRM. It reads sites, live r
 alerts:
   - Grid disconnected and grid restored, where the site has a Multi or Quattro with a grid input
   - Battery state of charge below a level you set
-  - Plant offline when the site's last reading is more than 60 minutes old
+  - Plant offline when the site stops reporting
   - Communication failure when a site is still logging but sends no usable values
   - Thresholds on battery, load, grid, generator and temperature metrics
 limits:
-  - Data follows the GX device's log interval, 15 minutes by default, so readings can be up to about 20 minutes old.
-  - A site is marked offline when its last reading is more than 60 minutes old, so with the default alert batching the offline alert arrives about 70 to 80 minutes after the gateway stops logging.
-  - A site with no energy meter, for example a vehicle or a Phoenix-only system, shows live power but no daily totals.
-  - Sites without a grid input, or without a Multi or Quattro, show no grid status.
   - PVBiz is read-only on Victron VRM.
+  - Set each site's time zone in VRM so daily totals are cut on local days.
 faq:
   - q: Where do I find the VRM access token?
     a: In the VRM portal, open Preferences, then Integrations, then Access tokens, and create a token. Paste it into PVBiz. VRM issues every token with full access, so keep it private.
-  - q: Why is my Victron data a few minutes behind?
-    a: VRM stores what your GX device logs, every 15 minutes by default, so readings can be up to about 20 minutes old. PVBiz can only show what VRM holds.
-  - q: Why does my Victron site have no daily totals?
-    a: A site with no energy meter, for example a vehicle or a Phoenix-only system, reports no energy to VRM. PVBiz shows its live power but writes no daily totals.
+  - q: Do I need to install anything for Victron?
+    a: No. There is no share step and nothing is installed. You create an access token in VRM, paste it into PVBiz and choose which sites to monitor.
 updated: 2026-11-21
 ---
 
-Victron Energy sites reach PVBiz through the VRM portal. There is no share step: you create an access token in VRM and paste it into PVBiz, and PVBiz uses it to read your sites. Each VRM installation appears as a plant, and you choose which sites to monitor. Nothing is installed and nothing at the site changes.
+Victron Energy sites reach PVBiz through the VRM portal. There is no share step: you create an access token in VRM and paste it into PVBiz, and PVBiz uses it to read your sites. Each VRM installation appears as a plant, and you choose which sites to monitor. Nothing is installed and nothing at the site changes. PVBiz is monitoring only on Victron VRM.
 
 ## What PVBiz reads
 
-PVBiz reads solar power, load power and output per phase, per-string MPPT voltage, current and power, and battery power, state of charge, voltage, current, temperature, capacity and charge and discharge limits. It also reads grid status, frequency, import, export and per-phase values, plus generator power and AC and DC temperature. Because VRM stores what the GX device logs, which is every 15 minutes by default, the readings follow that interval rather than a fixed poll.
+PVBiz reads solar power, load power and output per phase, per-string MPPT voltage, current and power, and battery power, state of charge, voltage, current, temperature, capacity and charge and discharge limits. It also reads grid status, frequency, import, export and per-phase values, plus generator power and AC and DC temperature. VRM stores what the GX device logs, which is every 15 minutes by default, so the readings follow that interval.
 
 ## How totals work
 
-Daily energy comes from VRM and is cut on the site's local days, which is why the site's time zone should be set in VRM. Monthly and yearly totals are summed from those daily rows. A site with no energy meter, such as a vehicle or a Phoenix-only system, shows live power but no daily totals.
+Daily energy comes from VRM and is cut on the site's local days, which is why the site's time zone should be set in VRM. Monthly and yearly totals are summed from those daily rows.
 
 ## Grid status and generators
 
-Grid status shows whether grid voltage is present at the Multi or Quattro's grid input. A site that runs on its battery by choice while the grid is up shows the grid as connected, with the grid reading idle rather than no data. When the grid input has no voltage, PVBiz shows the grid as disconnected and can raise the grid-disconnect alert. Sites without a grid input, or without a Multi or Quattro, show no grid status. A site with a generator configured on an AC input is flagged as generator-backed.
+Grid status shows whether grid voltage is present at the Multi or Quattro's grid input. A site that runs on its battery by choice while the grid is up shows the grid as connected, with the grid reading idle rather than no data. When the grid input has no voltage, PVBiz shows the grid as disconnected and can raise the grid-disconnect alert. A site with a generator configured on an AC input is flagged as generator-backed.
 
 ## Alerts
 
-The standard alerts run on Victron: grid loss, low battery, a plant going offline and loss of communication, plus thresholds on the metrics above. A site is marked offline when its last reading is more than 60 minutes old and goes back online, closing the alert, on its next reading. A site that is still logging but sends no usable values stays online and raises a no-data alert instead.
+The standard alerts run on Victron: grid loss, low battery, a plant going offline and loss of communication, plus thresholds on the metrics above. A site that stops reporting is marked offline and goes back online, closing the alert, on its next reading. A site that is still logging but sends no usable values stays online and raises a no-data alert instead.
 
-## Known limits
+## Before you connect
 
-Everything depends on the GX device logging to VRM. Readings can be up to about 20 minutes old, and with the default alert batching an offline alert arrives about 70 to 80 minutes after the gateway stops logging, later than for brands PVBiz polls directly. PVBiz is read-only on Victron VRM, and Sunsynk is the only brand where it can change settings.
+Create a VRM access token under Preferences, then Integrations, then Access tokens. VRM issues every token with full access, so treat it like a password. PVBiz only reads with it, and it is stored encrypted and never shown again. Sites you do not select are never synced. Set each site's time zone in VRM so daily totals are cut on local days. PVBiz is read-only on Victron VRM, and Sunsynk is the only brand where it can change settings.

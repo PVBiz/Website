@@ -13,7 +13,7 @@ rows:
     pvbiz: R55 a month or R549 a year for up to two plants, every feature included. 7-day free trial. Installer fleets priced per fleet.
     them: The app is free on the App Store. Deye's manual lists a subscription for its Deye Copilot AI battery control; no price is published.
   - feature: Inverter brands
-    pvbiz: 16 brands and platforms, including Deye, side by side in one app.
+    pvbiz: 17 brands and platforms, including Deye, side by side in one app.
     them: Deye equipment, including loggers, hybrid and micro inverters, smart switches, EV chargers and heat pumps.
   - feature: Live data
     pvbiz: Solar, load, battery and grid about every five minutes, with each MPPT string and each phase, and energy totals refreshed hourly.

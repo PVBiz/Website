@@ -26,9 +26,9 @@ dataRead:
   - metric: Inverter
     detail: AC and DC temperatures.
   - metric: History and totals
-    detail: Daily, monthly and yearly energy (solar, load, import, export, charge, discharge) refreshed hourly, backfilled from the year the plant was created. Intraday 15-minute energy is kept too, but only for the last 90 days because that is all Sunsynk retains.
+    detail: Daily, monthly and yearly energy (solar, load, import, export, charge, discharge) refreshed hourly, backfilled from the year the plant was created. Intraday 15-minute energy is kept too.
 control: true
-controlNote: 'Sunsynk is the only brand where PVBiz can change inverter settings. Settings available are force charge, work mode, energy mode, solar export, grid peak shaving, battery charge current and a six-slot battery timer, with schedules and automations on top. This needs the plant shared with Manager permission or your own Sunsynk login added in PVBiz; a view-only share is monitored but refused control'
+controlNote: 'Sunsynk is the only brand where PVBiz can change inverter settings. Settings available are force charge, work mode, energy mode, solar export, grid peak shaving, battery charge current and a six-slot battery timer, with schedules and automations on top. Control needs the plant shared with Manager permission or your own Sunsynk login added in PVBiz. A view-only share is for monitoring.'
 alerts:
   - Grid disconnected and grid restored
   - Battery state of charge below a level you set
@@ -36,11 +36,8 @@ alerts:
   - Communication failure when no data arrives for a period you choose
   - AC temperature, essential load and other inverter metrics against your own thresholds
 limits:
-  - PVBiz reads what the Sunsynk cloud holds. If the inverter's data logger is offline, PVBiz reports the plant offline rather than guessing.
-  - Intraday history is limited to 90 days by Sunsynk, so finer-grained data older than that cannot be recovered. Daily, monthly and yearly totals go back to the year the plant was created.
-  - Sunsynk's own daily totals can lag by one to three days, so the most recent days may be corrected after the fact.
-  - Grid import and export arrive as a single net power figure; today's import and export energy are separate daily counters.
-  - A view-only share cannot change settings. Testing your own login can take up to 90 seconds, which is the Sunsynk cloud's response time, not PVBiz's.
+  - Daily, monthly and yearly totals go back to the year the plant was created.
+  - A view-only share is for monitoring. Manager permission or your own Sunsynk login lets PVBiz change settings.
 faq:
   - q: Do I need any hardware to connect Sunsynk to PVBiz?
     a: No. PVBiz reads from the Sunsynk cloud through the plant you share or the login you add. Nothing is installed and no wiring changes.
@@ -51,7 +48,7 @@ faq:
 updated: 2026-11-11
 ---
 
-Connecting Sunsynk is one of the simplest set-ups PVBiz offers: there is nothing to install. You either share the plant with the PVBiz account on the Sunsynk cloud, or you add your own Sunsynk username and password, and PVBiz confirms it can see the plant. If you share, you never hand over your password.
+Connecting Sunsynk is one of the simplest set-ups PVBiz offers: there is nothing to install and no wiring changes. You either share the plant with the PVBiz account on the Sunsynk cloud, or you add your own Sunsynk username and password, and PVBiz confirms it can see the plant. If you share, you never hand over your password.
 
 ## What you get on Sunsynk
 
@@ -61,8 +58,12 @@ Live readings are refreshed about every five minutes. Hourly, PVBiz refreshes en
 
 ## Control is a Sunsynk-only feature
 
-PVBiz is read-only on every other brand. On Sunsynk it can also write settings, but only with Manager permission on the share or your own login. Force charge, work mode, energy mode, solar export, grid peak shaving, battery charge current and the six-slot battery timer can all be changed from PVBiz, and schedules and automation rules can drive them. If you shared as a view-only visitor, PVBiz says so plainly when you try to change something and leaves the inverter alone.
+PVBiz is read-only on every other brand. On Sunsynk it can also write settings, but only with Manager permission on the share or your own login. Force charge, work mode, energy mode, solar export, grid peak shaving, battery charge current and the six-slot battery timer can all be changed from PVBiz, and schedules and automation rules can drive them. A view-only share is for monitoring, with alerts, forecasts, analysis and reports.
 
-## Honest limits
+## Alerts
 
-The 90-day intraday limit is Sunsynk's, not PVBiz's: the vendor keeps only the last 90 days of fine-grained data, so anything older cannot be fetched. Daily totals from Sunsynk can be late by a day or two and PVBiz corrects them as the vendor settles its numbers. Everything PVBiz shows is what the Sunsynk cloud knows, so a logger that has lost its connection shows as offline.
+The default rules cover grid disconnected and grid restored, battery state of charge below a level you set, and inverter fault, inverter warning and inverter offline. You can also raise communication failure when no data arrives for a period you choose, and set your own thresholds on AC temperature, essential load and other inverter metrics, then pick the channels.
+
+## Before you connect
+
+Share the plant with admin@pvbiz.co.za on the Sunsynk cloud, or add your own Sunsynk username and password. A view-only share is enough for monitoring, alerts, forecasts, analysis and reports. Share with Manager permission instead if you want to change inverter settings from PVBiz. If the owner email on the plant matches your PVBiz account the claim is approved straight away; otherwise a PVBiz administrator approves it. Daily, monthly and yearly totals go back to the year the plant was created.
