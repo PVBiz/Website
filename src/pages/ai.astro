@@ -15,7 +15,7 @@ const supportMail = `mailto:${EMAIL}?subject=${encodeURIComponent('PVBiz AI conn
 const faq = [
   {
     q: 'The AI tool says AI & API access is off for my organisation.',
-    a: 'Your Organisation Admin has not turned it on yet, or has turned it off. Ask them to open Team, then AI & API access, and switch it on. Existing connections start working again without reconnecting.',
+    a: 'Your Organisation Admin has not turned it on yet, or has turned it off. Ask them to open Settings, then AI & API access, and switch it on. Existing connections start working again without reconnecting.',
   },
   {
     q: 'PVBiz says "This connection request is not valid".',
@@ -83,8 +83,8 @@ const howTo = {
         <li>
           <h3>Turn it on</h3>
           <p>
-            Your Organisation Admin opens Team, then AI &amp; API access, and switches it on. Until
-            then, nobody in your organisation can connect.
+            Your Organisation Admin opens Settings, then AI &amp; API access, and switches it on.
+            Until then, nobody in your organisation can connect.
           </p>
         </li>
         <li>
@@ -277,10 +277,9 @@ claude plugin install pvbiz@pvbiz</code></pre>
         <h2 id="api-keys">API keys and other MCP clients</h2>
         <p>
           An API key suits scripts and tools that cannot open a browser. It gives the same read-only
-          access as signing in. In PVBiz, open Account, then the AI tools &amp; API keys tab, and
-          choose Create API key. Name it after where it is used, tick Include savings and tariff
-          figures only if the tool needs them, and choose how long it lasts (30, 90, 180 or 365
-          days).
+          access as signing in. In PVBiz, open Settings, then AI tools &amp; API keys, and choose
+          Create API key. Name it after where it is used, tick Include savings and tariff figures
+          only if the tool needs them, and choose how long it lasts (30, 90, 180 or 365 days).
         </p>
         <p>
           PVBiz shows the key once, so store it somewhere safe. Send it with every request to the
@@ -323,8 +322,8 @@ claude plugin install pvbiz@pvbiz</code></pre>
           </li>
           <li>
             <strong>Logged and revocable.</strong> Every read is recorded in an access log that
-            Organisation Admins can review for 180 days. Removing a connection or revoking a key
-            stops it immediately.
+            Organisation Admins can review for 180 days, under Settings, then Audit log. Removing a
+            connection or revoking a key stops it immediately.
           </li>
           <li>
             <strong>Your AI provider, your agreement.</strong> The provider you choose processes
