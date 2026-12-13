@@ -10,18 +10,14 @@
 import { CONSENT_MONTHS, CONSENT_VERSION, TRACKING, consentCategories } from '../data/consent';
 
 const cats = consentCategories();
-const tools = cats.map((c) =>
-  c.id === 'analytics' ? 'see which pages help people' : 'measure our ads'
-);
-const purpose = tools.join(' and ');
 ---
 
 {cats.length > 0 && (
   <>
     <section class="cc" id="cc-banner" aria-label="Cookie choice" hidden>
       <p class="cc-text">
-        <strong>Cookies, only if you say yes.</strong> We would like to use a few to {purpose}.
-        Nothing is set until you choose. <a href="/cookies/">Details</a>
+        <strong>Cookies, only if you say yes.</strong> We would like to use analytics cookies to see
+        which pages help people. Nothing is set until you choose. <a href="/cookies/">Details</a>
       </p>
       <div class="cc-actions">
         <button type="button" class="cc-btn" data-cc="reject">
@@ -65,7 +61,7 @@ const purpose = tools.join(' and ');
             Reject all
           </button>
           <button type="submit" class="btn btn-secondary" value="save">
-            Save choices
+            Save
           </button>
           <button type="submit" class="btn btn-secondary" value="accept">
             Accept all
@@ -82,7 +78,6 @@ const purpose = tools.join(' and ');
       src="/js/consent.js"
       defer
       data-ga4={TRACKING.ga4Id}
-      data-meta-pixel={TRACKING.metaPixelId}
       data-version={CONSENT_VERSION}
       data-months={CONSENT_MONTHS}
     />

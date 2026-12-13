@@ -7,7 +7,6 @@
   var me = document.currentScript;
   var cfg = {
     ga4: (me && me.getAttribute('data-ga4')) || '',
-    meta: (me && me.getAttribute('data-meta-pixel')) || '',
     version: Number((me && me.getAttribute('data-version')) || 1),
     months: Number((me && me.getAttribute('data-months')) || 12),
   };
@@ -15,7 +14,7 @@
   var MAX_AGE = cfg.months * 30.44 * 864e5;
   var banner = document.getElementById('cc-banner');
   var dialog = document.getElementById('cc-dialog');
-  var loaded = { analytics: false, marketing: false };
+  var loaded = { analytics: false };
   var listeners = [];
 
   function read() {
@@ -33,7 +32,6 @@
       v: cfg.version,
       ts: Date.now(),
       analytics: !!choice.analytics,
-      marketing: !!choice.marketing,
       source: source,
     };
     try {
@@ -71,13 +69,12 @@
   }
 
   function gtagConsent(state) {
-    var g = state.analytics ? 'granted' : 'denied';
-    var m = state.marketing ? 'granted' : 'denied';
+    /* Google's advertising signals stay off: the site runs no ads. */
     return {
-      analytics_storage: g,
-      ad_storage: m,
-      ad_user_data: m,
-      ad_personalization: m,
+      analytics_storage: state.analytics ? 'granted' : 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
     };
   }
 
@@ -100,29 +97,6 @@
         window.gtag('consent', 'update', gtagConsent(state));
       }
       if (!state.analytics) dropCookies(['_ga', '_gid', '_gat']);
-    }
-
-    /* Meta Pixel. */
-    if (cfg.meta) {
-      if (state.marketing && !loaded.marketing) {
-        /* Meta's standard loader, unminified. */
-        var n = (window.fbq = function () {
-          if (n.callMethod) n.callMethod.apply(n, arguments);
-          else n.queue.push(arguments);
-        });
-        if (!window._fbq) window._fbq = n;
-        n.push = n;
-        n.loaded = true;
-        n.version = '2.0';
-        n.queue = [];
-        inject('https://connect.facebook.net/en_US/fbevents.js');
-        window.fbq('init', cfg.meta);
-        window.fbq('track', 'PageView');
-        loaded.marketing = true;
-      } else if (loaded.marketing) {
-        window.fbq('consent', state.marketing ? 'grant' : 'revoke');
-      }
-      if (!state.marketing) dropCookies(['_fbp', '_fbc']);
     }
 
     listeners.forEach(function (fn) {
@@ -151,7 +125,7 @@
 
   function openSettings() {
     if (!dialog) return;
-    var s = read() || { analytics: false, marketing: false };
+    var s = read() || { analytics: false };
     dialog.querySelectorAll('.cc-switch').forEach(function (box) {
       box.checked = !!s[box.name];
     });
@@ -165,7 +139,7 @@
       var b = e.target.closest('[data-cc]');
       if (!b) return;
       var act = b.getAttribute('data-cc');
-      if (act === 'accept') choose({ analytics: true, marketing: true }, 'banner');
+      if (act === 'accept') choose({ analytics: true }, 'banner');
       else if (act === 'reject') choose({}, 'banner');
       else if (act === 'choose') openSettings();
     });
@@ -174,7 +148,7 @@
   if (dialog) {
     dialog.addEventListener('close', function () {
       var v = dialog.returnValue;
-      if (v === 'accept') choose({ analytics: true, marketing: true }, 'settings');
+      if (v === 'accept') choose({ analytics: true }, 'settings');
       else if (v === 'reject') choose({}, 'settings');
       else if (v === 'save') {
         var c = {};

@@ -5,14 +5,12 @@
  * is cookieless and needs no consent. So both IDs are empty and no banner is shown, because
  * asking permission for nothing is what annoys visitors.
  *
- * Paste an ID below and rebuild: the banner, the "Cookie settings" link in the footer and the
+ * Paste the ID below and rebuild: the banner, the "Cookie settings" link in the footer and the
  * rows on /cookies/ all appear on their own, and the tool loads only after a visitor says yes.
  */
 export const TRACKING = {
   /** Google Analytics 4 measurement ID, e.g. "G-ABC123XYZ9". Category: analytics. */
   ga4Id: '',
-  /** Meta (Facebook) Pixel ID, e.g. "123456789012345". Category: marketing. */
-  metaPixelId: '',
 };
 
 /**
@@ -32,7 +30,7 @@ export interface CookieRow {
 }
 
 export interface ConsentCategory {
-  id: 'analytics' | 'marketing';
+  id: 'analytics';
   label: string;
   summary: string;
   cookies: CookieRow[];
@@ -53,22 +51,6 @@ export function consentCategories(): ConsentCategory[] {
           provider: 'Google Analytics',
           purpose: 'Tells one visit from another, to count visitors and pages',
           lasts: '2 years',
-        },
-      ],
-    });
-  }
-  if (TRACKING.metaPixelId) {
-    cats.push({
-      id: 'marketing',
-      label: 'Marketing',
-      summary:
-        'The Meta Pixel tells us whether our Facebook and Instagram ads bring people to the site.',
-      cookies: [
-        {
-          name: '_fbp',
-          provider: 'Meta',
-          purpose: 'Measures and improves our ads on Facebook and Instagram',
-          lasts: '3 months',
         },
       ],
     });
