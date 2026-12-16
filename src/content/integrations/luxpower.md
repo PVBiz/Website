@@ -15,7 +15,7 @@ steps:
     body: Choose the plants to sync. History is backfilled, and the default rules switch on, with your own thresholds on top.
 dataRead:
   - metric: Live readings
-    detail: Solar power, load (consumption and essential), and today's yield, usage, import, export, charge and discharge.
+    detail: For the master inverter, solar power, load (consumption and essential), and today's yield, usage, import, export, charge and discharge.
   - metric: Battery
     detail: Power, state of charge, voltage and temperature.
   - metric: Grid
@@ -32,6 +32,7 @@ alerts:
   - Communication failure when no data arrives
   - Thresholds on battery, load, grid and solar power
 limits:
+  - Only the master inverter of each plant is read.
   - Use your LuxPower portal username and password. An installer login or the homeowner's own login both work.
   - PVBiz is read-only on LuxPower.
 faq:
@@ -54,7 +55,7 @@ First, use your LuxPower portal login. PVBiz signs in with the username and pass
 
 ## What PVBiz reads
 
-For each plant PVBiz reads the inverter. That gives solar power, load consumption and essential load, battery power, state of charge, voltage and temperature, grid frequency, status and net power, inverter and radiator temperatures, and today's yield, usage, import, export, charge and discharge, along with lifetime yield. Live readings poll about every five minutes and energy totals refresh hourly. Totals cover solar, load, export, import, charge and discharge.
+For each plant PVBiz reads the master inverter. That gives solar power, load consumption and essential load, battery power, state of charge, voltage and temperature, grid frequency, status and net power, inverter and radiator temperatures, and today's yield, usage, import, export, charge and discharge, along with lifetime yield. Live readings poll about every five minutes and energy totals refresh hourly. Totals cover solar, load, export, import, charge and discharge.
 
 ## History
 
