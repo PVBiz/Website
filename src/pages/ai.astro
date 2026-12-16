@@ -3,10 +3,6 @@ import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import { APP, EMAIL, SITE, TERMS, breadcrumbs } from '../data/brands';
 
-// Not indexed, linked or listed in llms.txt until AI & API access opens to every
-// installer organisation (backlog I-0790). Flip LIVE then.
-const LIVE = false;
-
 const MCP_URL = 'https://mcp.pvbiz.co.za/mcp';
 const PLUGIN_REPO = 'pvbiz-za/pvbiz-claude-plugin';
 const PRIVACY = `${APP}/legal/privacy`;
@@ -52,7 +48,6 @@ const howTo = {
   title="Connect PVBiz to Claude, ChatGPT, Grok and Claude Code"
   description="Ask Claude, ChatGPT, Grok or Claude Code about your solar plants. Read-only access to PVBiz data, switched on by your Organisation Admin."
   path="/ai/"
-  noindex={!LIVE}
   jsonLd={[howTo, breadcrumbs([{ name: 'AI tools', path: '/ai/' }])]}
 >
   <section class="page-head">
