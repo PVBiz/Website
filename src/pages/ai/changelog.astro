@@ -1,0 +1,160 @@
+---
+import Base from '../../layouts/Base.astro';
+import { EMAIL, breadcrumbs } from '../../data/brands';
+
+const supportMail = `mailto:${EMAIL}?subject=${encodeURIComponent('PVBiz AI tools')}`;
+---
+
+<Base
+  title="PVBiz AI tools changelog"
+  description="Every change to the PVBiz AI tools (MCP server), newest first, and the compatibility promise that keeps connected clients working across releases."
+  path="/ai/changelog/"
+  jsonLd={[
+    breadcrumbs([
+      { name: 'AI tools', path: '/ai/' },
+      { name: 'Changelog', path: '/ai/changelog/' },
+    ]),
+  ]}
+>
+  <section class="page-head">
+    <div class="container">
+      <ol class="crumbs">
+        <li>
+          <a href="/">Home</a>
+        </li>
+        <li>
+          <a href="/ai/">AI tools</a>
+        </li>
+        <li>Changelog</li>
+      </ol>
+      <h1>AI tools changelog</h1>
+      <p class="answer">
+        Every change to the tools PVBiz offers AI assistants over MCP, newest first. Each entry says
+        whether a connected client has to do anything. Almost always it does not.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-tight alt hairline-top" id="promise">
+    <div class="container">
+      <div class="prose">
+        <h2>Our compatibility promise</h2>
+        <ul>
+          <li>
+            <strong>Tool names do not change.</strong> If a tool has to change in a way that would
+            break a client, it comes out under a new name (for example <code>get_energy_v2</code>),
+            and the old tool keeps working for at least 90 days after the change is announced here.
+          </li>
+          <li>
+            <strong>Results only gain fields.</strong> A field in a tool's result is never renamed,
+            removed or given a different type, and a field that is always present stays always
+            present.
+          </li>
+          <li>
+            <strong>Inputs only get more permissive.</strong> A new input is always optional, an
+            input never starts rejecting a value it accepted before, and a default never changes.
+          </li>
+          <li>
+            <strong>Everything is listed here.</strong> Additions too, so you can see when a new
+            field or tool appears.
+          </li>
+        </ul>
+        <p>
+          Every release is checked by an automated test that compares the published tool schemas
+          with the last published version. A release that breaks one of the rules above fails the
+          test and does not ship.
+        </p>
+        <h3>What a client should tolerate</h3>
+        <ul>
+          <li>New tools in the tool list.</li>
+          <li>New fields in a result.</li>
+          <li>
+            New values in a status or type field, such as the plant status <code>asleep</code>.
+            Treat a value you do not recognise as "other"; do not fail on it.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="changes">
+    <div class="container">
+      <div class="prose">
+        <h2>Changes</h2>
+
+        <h3 id="2026-12-22">22 December 2026</h3>
+        <ul>
+          <li>Published this changelog and the compatibility promise. No tool changes.</li>
+        </ul>
+
+        <h3 id="2026-12-15">15 December 2026</h3>
+        <ul>
+          <li>
+            <code>list_alerts</code>: new optional <code>type</code> filter, for example
+            <code>plant_offline</code>.
+          </li>
+          <li>
+            <code>list_alerts</code>: new optional <code>symptoms</code> input. With
+            <code>collapsed</code>, an alert grouped under an open root cause that is also in the
+            result is left out, and each row gets <code>related_count</code>, the number of alerts
+            grouped under it. Without it, results are unchanged.
+          </li>
+        </ul>
+
+        <h3 id="2026-12-14">14 December 2026</h3>
+        <ul>
+          <li>
+            <code>get_alert</code>, customer accounts only: the alerts grouped under a root cause
+            now carry only <code>id</code>, the new <code>title</code> and <code>status</code>, and
+            <code>type</code>, <code>source</code> and <code>resolution</code> are empty. So
+            <code>type</code>, <code>correlation_state</code>, <code>suppressed_reason</code>,
+            <code>started_at</code> and <code>ci_id</code> on a grouped alert became optional. This
+            came before the promise above and would now need a new tool name. Customer accounts
+            cannot connect AI tools yet, so no connected client received it. Installer accounts are
+            unchanged.
+          </li>
+        </ul>
+
+        <h3 id="2026-12-12">12 December 2026</h3>
+        <ul>
+          <li>
+            New plant status <code>asleep</code>: a plant without a battery that has shut down for
+            the night. It is not a fault. It appears in <code>list_plants</code> (as a filter and in
+            results), in <code>get_plant</code> (the plant and its inverters), and as a new
+            <code>asleep</code> count in <code>get_fleet_summary</code>. Asleep plants are no longer
+            counted as offline or in fleet availability, so night-time offline counts drop.
+          </li>
+          <li>
+            <code>list_alerts</code>: new status filter value <code>active</code>, for alerts that
+            are open or in progress.
+          </li>
+          <li>
+            <code>get_alert</code>, installer accounts: new <code>assignee</code> (name only) and
+            <code>guidance</code> (title, summary, steps, a hazard flag, disclaimer and vendor
+            text). Both are empty for customer accounts.
+          </li>
+        </ul>
+
+        <h3 id="2026-12-06">6 December 2026</h3>
+        <ul>
+          <li>
+            First release: 14 read-only tools. <code>get_account</code>, <code>list_plants</code>,
+            <code>get_plant</code>, <code>get_live_status</code>, <code>get_fleet_summary</code>,
+            <code>get_energy</code>, <code>get_intraday</code>, <code>list_alerts</code>,
+            <code>get_alert</code>, <code>get_solar_forecast</code>, <code>get_performance</code>,
+            <code>get_savings</code>, <code>list_reports</code> and
+            <code>get_report_download</code>.
+          </li>
+          <li>
+            Every tool result is also returned as JSON text after its summary, for clients that give
+            the model only the text. The structured result is unchanged.
+          </li>
+        </ul>
+        <p class="section-foot">
+          Questions about a change? Email <a href={supportMail}>{EMAIL}</a>. To connect, see
+          <a href="/ai/">Connect PVBiz to your AI tools</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
