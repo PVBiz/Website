@@ -62,7 +62,8 @@ const exampleError = `{\n  "error": {\n    "code": "rate_limited",\n    "message
       <div class="prose">
         <h2>Quick start</h2>
         <p>
-          Create a key, then send it in the <code>Authorization</code> header. The key below is a
+          Your Organisation Admin first switches on AI &amp; API access in PVBiz, under Settings.
+          Then create a key and send it in the <code>Authorization</code> header. The key below is a
           placeholder and does not work.
         </p>
         <pre class="codeblock"><code>{exampleCall}</code></pre>
@@ -96,7 +97,8 @@ const exampleError = `{\n  "error": {\n    "code": "rate_limited",\n    "message
         <p>
           A service account key starts with <code>pvbiz_sa_</code>. The account belongs to the
           organisation, not to a person, so it keeps working when staff change. An Organisation
-          Admin creates it, with two-step verification, and chooses:
+          Admin who signs in with two-step verification or Microsoft single sign-on creates it, and
+          chooses:
         </p>
         <ul>
           <li>the data areas it can read;</li>
