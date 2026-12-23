@@ -1,0 +1,4151 @@
+{
+  "components": {
+    "schemas": {
+      "Error": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "request_id": {
+                "type": "string"
+              },
+              "retry_after_s": {
+                "description": "Present on 429 responses.",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "request_id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "Read-only REST API over the PVBiz capabilities. Send the key in the Authorization header only. Rate limits and quotas are described in the API documentation.",
+    "title": "PVBiz public API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/v1": {
+      "get": {
+        "description": "No authentication, no tenant data.",
+        "operationId": "api_index",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "type": "object"
+                    },
+                    "success": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          }
+        },
+        "security": [],
+        "summary": "API name, version and documentation URL"
+      }
+    },
+    "/v1/account": {
+      "get": {
+        "description": "Who you are signed in as in PVBiz: your user, your organisation and role, the access scopes this connection holds, and the organisations in your fleet.",
+        "operationId": "get_account",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "ai_access_enabled": {
+                          "const": true,
+                          "type": "boolean"
+                        },
+                        "auth_kind": {
+                          "enum": [
+                            "oauth",
+                            "api_key"
+                          ],
+                          "type": "string"
+                        },
+                        "fleet_organisations": {
+                          "items": {
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "organisation": {
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "role": {
+                          "type": "string"
+                        },
+                        "scopes": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "user": {
+                          "properties": {
+                            "email": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "id": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "email"
+                          ],
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "user",
+                        "organisation",
+                        "role",
+                        "scopes",
+                        "fleet_organisations",
+                        "ai_access_enabled",
+                        "auth_kind"
+                      ],
+                      "type": "object"
+                    },
+                    "success": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_input, credential_in_url"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_token"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: insufficient_scope, permission_missing, ai_access_disabled, ai_access_not_available, account_not_eligible, org_suspended, sso_signin_required, ip_not_allowed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: not_found"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: method_not_allowed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: ambiguous_plant"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: too_large"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: rate_limited, quota_exceeded, too_many_concurrent"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: error"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: timeout"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get account"
+      }
+    },
+    "/v1/alerts": {
+      "get": {
+        "description": "List alerts (events) on the plants you can see, newest first, as the PVBiz Events page shows them. Filter by status (open by default, in_progress, active for open or in progress, closed or all), severity, type (e.g. plant_offline), plant and a from/to date (YYYY-MM-DD). symptoms=collapsed hides an alert grouped under an open root cause that is itself in the result, and gives each row related_count. Results are paginated.",
+        "operationId": "list_alerts",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "enum": [
+                "open",
+                "in_progress",
+                "active",
+                "closed",
+                "all"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "severity",
+            "required": false,
+            "schema": {
+              "maxLength": 30,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "type",
+            "required": false,
+            "schema": {
+              "maxLength": 60,
+              "minLength": 1,
+              "pattern": "^[a-z0-9_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "plant",
+            "required": false,
+            "schema": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "from",
+            "required": false,
+            "schema": {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "required": false,
+            "schema": {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "symptoms",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "collapsed"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "maxLength": 200,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "alerts": {
+                          "items": {
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "plant_id": {
+                                "type": "string"
+                              },
+                              "plant_name": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "related_count": {
+                                "maximum": 9007199254740991,
+                                "minimum": -9007199254740991,
+                                "type": "integer"
+                              },
+                              "resolved_at": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "severity": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "started_at": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "status": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "timezone": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "plant_id",
+                              "plant_name",
+                              "timezone",
+                              "title",
+                              "severity",
+                              "status",
+                              "started_at",
+                              "resolved_at"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "next_cursor": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "total": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "alerts",
+                        "total",
+                        "next_cursor"
+                      ],
+                      "type": "object"
+                    },
+                    "success": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_input, credential_in_url"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_token"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: insufficient_scope, permission_missing, ai_access_disabled, ai_access_not_available, account_not_eligible, org_suspended, sso_signin_required, ip_not_allowed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: not_found"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: method_not_allowed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: ambiguous_plant"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: too_large"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: rate_limited, quota_exceeded, too_many_concurrent"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: error"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: timeout"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List alerts"
+      }
+    },
+    "/v1/alerts/{id}": {
+      "get": {
+        "description": "One alert in detail by its id: status, severity, times, vendor advice, assignee name and guidance steps (installer accounts only) and its correlation: the root cause it was grouped under, the symptoms grouped beneath it and the equipment impacted.",
+        "operationId": "get_alert",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "assignee": {
+                          "anyOf": [
+                            {
+                              "properties": {
+                                "name": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "name"
+                              ],
+                              "type": "object"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "correlation": {
+                          "properties": {
+                            "impacted": {
+                              "properties": {
+                                "cis": {
+                                  "items": {
+                                    "properties": {
+                                      "class_key": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "effect": {},
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "name": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "class_key",
+                                      "name"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  "type": "array"
+                                },
+                                "totals": {
+                                  "additionalProperties": {},
+                                  "propertyNames": {
+                                    "type": "string"
+                                  },
+                                  "type": "object"
+                                },
+                                "unverified": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "cis",
+                                "totals",
+                                "unverified"
+                              ],
+                              "type": "object"
+                            },
+                            "root_cause": {
+                              "anyOf": [
+                                {
+                                  "properties": {
+                                    "alert": {
+                                      "anyOf": [
+                                        {
+                                          "properties": {
+                                            "id": {
+                                              "type": "string"
+                                            },
+                                            "plant_id": {
+                                              "type": "string"
+                                            },
+                                            "plant_name": {
+                                              "type": [
+                                                "string",
+                                                "null"
+                                              ]
+                                            },
+                                            "related_count": {
+                                              "maximum": 9007199254740991,
+                                              "minimum": -9007199254740991,
+                                              "type": "integer"
+                                            },
+                                            "resolved_at": {
+                                              "type": [
+                                                "string",
+                                                "null"
+                                              ]
+                                            },
+                                            "severity": {
+                                              "type": [
+                                                "string",
+                                                "null"
+                                              ]
+                                            },
+                                            "started_at": {
+                                              "type": [
+                                                "string",
+                                                "null"
+                                              ]
+                                            },
+                                            "status": {
+                                              "type": [
+                                                "string",
+                                                "null"
+                                              ]
+                                            },
+                                            "timezone": {
+                                              "type": "string"
+                                            },
+                                            "title": {
+                                              "type": [
+                                                "string",
+                                                "null"
+                                              ]
+                                            }
+                                          },
+                                          "required": [
+                                            "id",
+                                            "plant_id",
+                                            "plant_name",
+                                            "timezone",
+                                            "title",
+                                            "severity",
+                                            "status",
+                                            "started_at",
+                                            "resolved_at"
+                                          ],
+                                          "type": "object"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "ci": {
+                                      "anyOf": [
+                                        {
+                                          "properties": {
+                                            "class_key": {
+                                              "type": [
+                                                "string",
+                                                "null"
+                                              ]
+                                            },
+                                            "id": {
+                                              "type": "string"
+                                            },
+                                            "name": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "id",
+                                            "class_key",
+                                            "name"
+                                          ],
+                                          "type": "object"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "reason": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "since": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "alert",
+                                    "ci",
+                                    "reason",
+                                    "since"
+                                  ],
+                                  "type": "object"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "symptoms": {
+                              "items": {
+                                "properties": {
+                                  "ci_id": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "correlation_state": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "id": {
+                                    "type": "string"
+                                  },
+                                  "started_at": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "status": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "suppressed_reason": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "title": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "type": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "status"
+                                ],
+                                "type": "object"
+                              },
+                              "type": "array"
+                            }
+                          },
+                          "required": [
+                            "root_cause",
+                            "symptoms",
+                            "impacted"
+                          ],
+                          "type": "object"
+                        },
+                        "guidance": {
+                          "anyOf": [
+                            {
+                              "properties": {
+                                "disclaimer": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "hazard": {
+                                  "type": "boolean"
+                                },
+                                "steps": {
+                                  "items": {
+                                    "properties": {
+                                      "text": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "text"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  "type": "array"
+                                },
+                                "summary": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "title": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "vendor_text": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "title",
+                                "summary",
+                                "steps",
+                                "hazard",
+                                "disclaimer",
+                                "vendor_text"
+                              ],
+                              "type": "object"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "plant_id": {
+                          "type": "string"
+                        },
+                        "plant_name": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "related_count": {
+                          "maximum": 9007199254740991,
+                          "minimum": -9007199254740991,
+                          "type": "integer"
+                        },
+                        "resolution": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "resolved_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "severity": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "source": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "started_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "status": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "timezone": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "type": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "vendor_advice": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "plant_id",
+                        "plant_name",
+                        "timezone",
+                        "title",
+                        "severity",
+                        "status",
+                        "started_at",
+                        "resolved_at",
+                        "type",
+                        "source",
+                        "resolution",
+                        "vendor_advice",
+                        "assignee",
+                        "guidance",
+                        "correlation"
+                      ],
+                      "type": "object"
+                    },
+                    "success": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_input, credential_in_url"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_token"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: insufficient_scope, permission_missing, ai_access_disabled, ai_access_not_available, account_not_eligible, org_suspended, sso_signin_required, ip_not_allowed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: not_found"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: method_not_allowed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: ambiguous_plant"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: too_large"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: rate_limited, quota_exceeded, too_many_concurrent"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: error"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: timeout"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get alert"
+      }
+    },
+    "/v1/energy": {
+      "get": {
+        "description": "Daily, monthly or yearly energy totals in kWh for 1 to 50 plants, the same stored figures the PVBiz Plant Analysis screens show. Give plants by id or name, granularity \"day\", \"month\" or \"year\", and an inclusive from and to: days as YYYY-MM-DD (at most 400 days), months as YYYY-MM (at most 120), years as YYYY (at most 20), all from 2015. Dates are each plant's own local calendar days, so words like \"today\" or \"this month\" are not accepted: work out the date first, and call get_account or list_plants to see a plant's time zone. A period in the future of a plant's own zone is left out, and so is a period with no stored data. Each row has plant_id, period, pv_kwh, load_kwh, import_kwh, export_kwh, charge_kwh, discharge_kwh and generator_kwh. A total that was not measured is null, never 0 (a plant without a load meter has load_kwh null). estimated is true when the figure is an estimate for a day with no readings; for a month or year it is true when any day in it is estimated. A long range for many plants comes back in pages of whole plants: pass next_cursor as cursor, with the same other inputs, to get the next page.",
+        "operationId": "get_energy",
+        "parameters": [
+          {
+            "explode": false,
+            "in": "query",
+            "name": "plants",
+            "required": true,
+            "schema": {
+              "description": "comma-separated, at most 50",
+              "items": {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 50,
+              "minItems": 1,
+              "type": "array"
+            },
+            "style": "form"
+          },
+          {
+            "in": "query",
+            "name": "granularity",
+            "required": true,
+            "schema": {
+              "enum": [
+                "day",
+                "month",
+                "year"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "from",
+            "required": true,
+            "schema": {
+              "maxLength": 10,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "required": true,
+            "schema": {
+              "maxLength": 10,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "maxLength": 200,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "from": {
+                          "type": "string"
+                        },
+                        "granularity": {
+                          "enum": [
+                            "day",
+                            "month",
+                            "year"
+                          ],
+                          "type": "string"
+                        },
+                        "next_cursor": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "plants": {
+                          "items": {
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "timezone": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "timezone"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "rows": {
+                          "items": {
+                            "properties": {
+                              "charge_kwh": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "discharge_kwh": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "estimated": {
+                                "type": "boolean"
+                              },
+                              "export_kwh": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "generator_kwh": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "import_kwh": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "load_kwh": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "period": {
+                                "type": "string"
+                              },
+                              "plant_id": {
+                                "type": "string"
+                              },
+                              "pv_kwh": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "plant_id",
+                              "period",
+                              "pv_kwh",
+                              "load_kwh",
+                              "import_kwh",
+                              "export_kwh",
+                              "charge_kwh",
+                              "discharge_kwh",
+                              "generator_kwh",
+                              "estimated"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "to": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "granularity",
+                        "from",
+                        "to",
+                        "plants",
+                        "rows",
+                        "next_cursor"
+                      ],
+                      "type": "object"
+                    },
+                    "success": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_input, credential_in_url"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_token"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: insufficient_scope, permission_missing, ai_access_disabled, ai_access_not_available, account_not_eligible, org_suspended, sso_signin_required, ip_not_allowed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: not_found"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: method_not_allowed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: ambiguous_plant"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: too_large"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: rate_limited, quota_exceeded, too_many_concurrent"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: error"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: timeout"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get energy totals"
+      }
+    },
+    "/v1/fleet/summary": {
+      "get": {
+        "description": "Fleet status counts (online, warning, critical, offline, no data, asleep, not monitored), today's solar energy in kWh, fleet availability and the number of open alerts, as the dashboard shows them. asleep: a plant without a battery that has shut down for the night; not a fault, and not counted as offline or in availability.",
+        "operationId": "get_fleet_summary",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "as_of": {
+                          "type": "string"
+                        },
+                        "asleep": {
+                          "maximum": 9007199254740991,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "availability_pct": {
+                          "type": "number"
+                        },
+                        "critical": {
+                          "maximum": 9007199254740991,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "no_data": {
+                          "maximum": 9007199254740991,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "not_monitored": {
+                          "maximum": 9007199254740991,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "offline": {
+                          "maximum": 9007199254740991,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "online": {
+                          "maximum": 9007199254740991,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "open_alerts": {
+                          "maximum": 9007199254740991,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "pv_today_kwh": {
+                          "type": "number"
+                        },
+                        "total": {
+                          "maximum": 9007199254740991,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "warning": {
+                          "maximum": 9007199254740991,
+                          "minimum": 0,
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "total",
+                        "online",
+                        "warning",
+                        "critical",
+                        "offline",
+                        "no_data",
+                        "asleep",
+                        "not_monitored",
+                        "pv_today_kwh",
+                        "availability_pct",
+                        "open_alerts",
+                        "as_of"
+                      ],
+                      "type": "object"
+                    },
+                    "success": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_input, credential_in_url"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_token"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: insufficient_scope, permission_missing, ai_access_disabled, ai_access_not_available, account_not_eligible, org_suspended, sso_signin_required, ip_not_allowed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: not_found"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: method_not_allowed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: ambiguous_plant"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: too_large"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: rate_limited, quota_exceeded, too_many_concurrent"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: error"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: timeout"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get fleet summary"
+      }
+    },
+    "/v1/forecast": {
+      "get": {
+        "description": "Stored solar energy forecast for 1 to 7 plant-local days ahead (default 3), starting at each plant's own today, for up to 50 plants. Per plant and day: p10_kwh, p50_kwh and p90_kwh (pessimistic, expected and optimistic energy in kWh) and cloud_cover_pct. generated_at is when the forecast was made (UTC). A value that is not stored is null, never 0. Give plant ids or names.",
+        "operationId": "get_solar_forecast",
+        "parameters": [
+          {
+            "explode": false,
+            "in": "query",
+            "name": "plants",
+            "required": true,
+            "schema": {
+              "description": "comma-separated, at most 50",
+              "items": {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 50,
+              "minItems": 1,
+              "type": "array"
+            },
+            "style": "form"
+          },
+          {
+            "in": "query",
+            "name": "days",
+            "required": false,
+            "schema": {
+              "default": 3,
+              "maximum": 7,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "note": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "plants": {
+                          "items": {
+                            "properties": {
+                              "end_date": {
+                                "type": "string"
+                              },
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "start_date": {
+                                "type": "string"
+                              },
+                              "timezone": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "timezone",
+                              "start_date",
+                              "end_date"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "rows": {
+                          "items": {
+                            "properties": {
+                              "cloud_cover_pct": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "date": {
+                                "type": "string"
+                              },
+                              "generated_at": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "p10_kwh": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "p50_kwh": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "p90_kwh": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "plant_id": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "plant_id",
+                              "date",
+                              "p10_kwh",
+                              "p50_kwh",
+                              "p90_kwh",
+                              "cloud_cover_pct",
+                              "generated_at"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "plants",
+                        "rows",
+                        "note"
+                      ],
+                      "type": "object"
+                    },
+                    "success": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_input, credential_in_url"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_token"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: insufficient_scope, permission_missing, ai_access_disabled, ai_access_not_available, account_not_eligible, org_suspended, sso_signin_required, ip_not_allowed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: not_found"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: method_not_allowed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: ambiguous_plant"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: too_large"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: rate_limited, quota_exceeded, too_many_concurrent"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: error"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: timeout"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get solar forecast"
+      }
+    },
+    "/v1/live": {
+      "get": {
+        "description": "Latest power flows and battery charge for up to 50 plants, from the same stored readings the PVBiz dashboard shows (not a fresh call to the inverter). Powers are in kW: grid_kw is positive when importing and negative when exporting; battery_kw is positive when discharging and negative when charging. A value that was not measured is null, never 0. soc_pct is the battery state of charge. sample_at is the newest reading time (UTC); stale is true when it is more than an hour old or missing. Give plant ids or names, or leave plants out for the first 50 plants by name.",
+        "operationId": "get_live_status",
+        "parameters": [
+          {
+            "explode": false,
+            "in": "query",
+            "name": "plants",
+            "required": false,
+            "schema": {
+              "description": "comma-separated, at most 50",
+              "items": {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 50,
+              "minItems": 1,
+              "type": "array"
+            },
+            "style": "form"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "note": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "plants": {
+                          "items": {
+                            "properties": {
+                              "battery_kw": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "generator_kw": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "grid_kw": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "id": {
+                                "type": "string"
+                              },
+                              "load_kw": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "name": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "pv_kw": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "sample_at": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "soc_pct": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "stale": {
+                                "type": "boolean"
+                              },
+                              "timezone": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "timezone",
+                              "pv_kw",
+                              "load_kw",
+                              "grid_kw",
+                              "battery_kw",
+                              "generator_kw",
+                              "soc_pct",
+                              "sample_at",
+                              "stale"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "plants",
+                        "note"
+                      ],
+                      "type": "object"
+                    },
+                    "success": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_input, credential_in_url"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_token"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: insufficient_scope, permission_missing, ai_access_disabled, ai_access_not_available, account_not_eligible, org_suspended, sso_signin_required, ip_not_allowed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: not_found"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: method_not_allowed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: ambiguous_plant"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: too_large"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: rate_limited, quota_exceeded, too_many_concurrent"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: error"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: timeout"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get live status"
+      }
+    },
+    "/v1/openapi.json": {
+      "get": {
+        "description": "No authentication, no tenant data.",
+        "operationId": "api_openapi",
+        "responses": {
+          "200": {
+            "description": "OpenAPI 3.1 document"
+          }
+        },
+        "security": [],
+        "summary": "This OpenAPI document"
+      }
+    },
+    "/v1/performance": {
+      "get": {
+        "description": "Actual solar energy against the stored P50 forecast, per day or per month, for up to 50 plants. pv_kwh is the measured solar energy; specific_yield_kwh_per_kwp is pv_kwh divided by the plant capacity in kWp (null when the capacity is unknown); forecast_p50_kwh is the stored forecast for the same period (summed over forecast_days days per month; null when none was stored); ratio_pct is pv_kwh as a percentage of that forecast, given only when the forecast covers every day of the period (otherwise null). includes_estimated is true when a period holds estimated rather than measured values. Dates are plant-local: give from and to as YYYY-MM-DD (daily: at most 400 days; monthly: YYYY-MM also works, at most 60 months). Days without data are left out.",
+        "operationId": "get_performance",
+        "parameters": [
+          {
+            "explode": false,
+            "in": "query",
+            "name": "plants",
+            "required": true,
+            "schema": {
+              "description": "comma-separated, at most 50",
+              "items": {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 50,
+              "minItems": 1,
+              "type": "array"
+            },
+            "style": "form"
+          },
+          {
+            "in": "query",
+            "name": "granularity",
+            "required": true,
+            "schema": {
+              "enum": [
+                "day",
+                "month"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "from",
+            "required": true,
+            "schema": {
+              "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "required": true,
+            "schema": {
+              "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "granularity": {
+                          "enum": [
+                            "day",
+                            "month"
+                          ],
+                          "type": "string"
+                        },
+                        "note": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "plants": {
+                          "items": {
+                            "properties": {
+                              "capacity_kwp": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "timezone": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "timezone",
+                              "capacity_kwp"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "rows": {
+                          "items": {
+                            "properties": {
+                              "forecast_days": {
+                                "maximum": 9007199254740991,
+                                "minimum": 0,
+                                "type": "integer"
+                              },
+                              "forecast_p50_kwh": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "includes_estimated": {
+                                "type": "boolean"
+                              },
+                              "period": {
+                                "type": "string"
+                              },
+                              "plant_id": {
+                                "type": "string"
+                              },
+                              "pv_kwh": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "ratio_pct": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "specific_yield_kwh_per_kwp": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "plant_id",
+                              "period",
+                              "pv_kwh",
+                              "specific_yield_kwh_per_kwp",
+                              "forecast_p50_kwh",
+                              "forecast_days",
+                              "ratio_pct",
+                              "includes_estimated"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "granularity",
+                        "plants",
+                        "rows",
+                        "note"
+                      ],
+                      "type": "object"
+                    },
+                    "success": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_input, credential_in_url"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_token"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: insufficient_scope, permission_missing, ai_access_disabled, ai_access_not_available, account_not_eligible, org_suspended, sso_signin_required, ip_not_allowed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: not_found"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: method_not_allowed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: ambiguous_plant"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: too_large"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: rate_limited, quota_exceeded, too_many_concurrent"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: error"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: timeout"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get performance"
+      }
+    },
+    "/v1/plants": {
+      "get": {
+        "description": "List the plants you can see, as the PVBiz Plants page shows them: name, organisation, capacity, provider, status and when data last arrived. Filter by name, status, provider or organisation. Status asleep: a plant without a battery that has shut down for the night; not a fault, and not listed under offline. Results are paginated.",
+        "operationId": "list_plants",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "name",
+            "required": false,
+            "schema": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "enum": [
+                "online",
+                "warning",
+                "critical",
+                "offline",
+                "no_data",
+                "asleep",
+                "not_monitored"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "provider",
+            "required": false,
+            "schema": {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "organisation",
+            "required": false,
+            "schema": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "maxLength": 200,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "next_cursor": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "plants": {
+                          "items": {
+                            "properties": {
+                              "capacity_kwp": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "id": {
+                                "type": "string"
+                              },
+                              "inverter_capacity_kw": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "last_data_at": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "name": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "organisation": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "provider": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "status": {
+                                "enum": [
+                                  "online",
+                                  "warning",
+                                  "critical",
+                                  "offline",
+                                  "no_data",
+                                  "asleep",
+                                  "not_monitored",
+                                  "unknown"
+                                ],
+                                "type": "string"
+                              },
+                              "timezone": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "organisation",
+                              "capacity_kwp",
+                              "inverter_capacity_kw",
+                              "provider",
+                              "timezone",
+                              "status",
+                              "last_data_at"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "total": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "plants",
+                        "total",
+                        "next_cursor"
+                      ],
+                      "type": "object"
+                    },
+                    "success": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_input, credential_in_url"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_token"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: insufficient_scope, permission_missing, ai_access_disabled, ai_access_not_available, account_not_eligible, org_suspended, sso_signin_required, ip_not_allowed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: not_found"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: method_not_allowed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: ambiguous_plant"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: too_large"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: rate_limited, quota_exceeded, too_many_concurrent"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: error"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: timeout"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List plants"
+      }
+    },
+    "/v1/plants/{plant}": {
+      "get": {
+        "description": "One plant in detail: capacity, status, location (rounded to about 1 km), inverters and batteries. Give the plant id or its name.",
+        "operationId": "get_plant",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "plant",
+            "required": true,
+            "schema": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "batteries": {
+                          "items": {
+                            "properties": {
+                              "capacity_kwh": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "kind": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "last_data_at": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "name": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "soc_pct": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "status": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "kind",
+                              "capacity_kwh",
+                              "soc_pct",
+                              "status",
+                              "last_data_at"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "capacity_kwp": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "inverter_capacity_kw": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "inverters": {
+                          "items": {
+                            "properties": {
+                              "last_data_at": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "model": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "serial": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "status": {
+                                "enum": [
+                                  "online",
+                                  "warning",
+                                  "critical",
+                                  "offline",
+                                  "no_data",
+                                  "asleep",
+                                  "not_monitored",
+                                  "unknown"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "serial",
+                              "model",
+                              "status",
+                              "last_data_at"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "last_data_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "location": {
+                          "anyOf": [
+                            {
+                              "properties": {
+                                "lat": {
+                                  "type": "number"
+                                },
+                                "lon": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "lat",
+                                "lon"
+                              ],
+                              "type": "object"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "name": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "organisation": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "organisation_id": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "provider": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "status": {
+                          "enum": [
+                            "online",
+                            "warning",
+                            "critical",
+                            "offline",
+                            "no_data",
+                            "asleep",
+                            "not_monitored",
+                            "unknown"
+                          ],
+                          "type": "string"
+                        },
+                        "tariff_name": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "timezone": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "organisation",
+                        "capacity_kwp",
+                        "inverter_capacity_kw",
+                        "provider",
+                        "timezone",
+                        "status",
+                        "last_data_at",
+                        "organisation_id",
+                        "location",
+                        "inverters",
+                        "batteries"
+                      ],
+                      "type": "object"
+                    },
+                    "success": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_input, credential_in_url"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_token"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: insufficient_scope, permission_missing, ai_access_disabled, ai_access_not_available, account_not_eligible, org_suspended, sso_signin_required, ip_not_allowed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: not_found"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: method_not_allowed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: ambiguous_plant"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: too_large"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: rate_limited, quota_exceeded, too_many_concurrent"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: error"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: timeout"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get plant"
+      }
+    },
+    "/v1/plants/{plant}/intraday": {
+      "get": {
+        "description": "One plant's 5-minute power curve for one plant-local calendar day (date as YYYY-MM-DD), from the same stored readings the PVBiz Plant Analysis daily tab shows. Give the plant by id or name. Call get_account or list_plants for the plant's time zone; \"today\" is not accepted, so work out the date first. series holds one entry per 5-minute slot that has any reading: at is the slot start in UTC (ISO 8601), pv_kw and load_kw are powers in kW, grid_kw is positive when importing and negative when exporting, battery_kw is positive when discharging and negative when charging, and soc_pct is the battery state of charge. A value with no reading in a slot is null, never 0. Slots with no readings at all are left out. On a clock-change day the series has fewer or more hours (the repeated autumn hour is averaged into one set of slots).",
+        "operationId": "get_intraday",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "plant",
+            "required": true,
+            "schema": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "date",
+            "required": true,
+            "schema": {
+              "maxLength": 10,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "date": {
+                          "type": "string"
+                        },
+                        "interval_minutes": {
+                          "type": "number"
+                        },
+                        "plant_id": {
+                          "type": "string"
+                        },
+                        "series": {
+                          "items": {
+                            "properties": {
+                              "at": {
+                                "type": "string"
+                              },
+                              "battery_kw": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "grid_kw": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "load_kw": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "pv_kw": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "soc_pct": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "at",
+                              "pv_kw",
+                              "load_kw",
+                              "grid_kw",
+                              "battery_kw",
+                              "soc_pct"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "timezone": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "plant_id",
+                        "date",
+                        "timezone",
+                        "interval_minutes",
+                        "series"
+                      ],
+                      "type": "object"
+                    },
+                    "success": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_input, credential_in_url"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_token"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: insufficient_scope, permission_missing, ai_access_disabled, ai_access_not_available, account_not_eligible, org_suspended, sso_signin_required, ip_not_allowed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: not_found"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: method_not_allowed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: ambiguous_plant"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: too_large"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: rate_limited, quota_exceeded, too_many_concurrent"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: error"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: timeout"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get intraday power"
+      }
+    },
+    "/v1/plants/{plant}/savings": {
+      "get": {
+        "description": "The headline figures of the PVBiz Savings report for one plant and one month (month as YYYY-MM, from 2015-01): what the electricity bill would have been without solar, the bill with solar, and the saving, the same figures the Savings report page shows. Give the plant by id or name. All money fields are in the currency named in currency (the currency the month was priced in) and include VAT; savings_total is the saving and savings_pct_of_bill is that saving as a percentage of the bill without solar. Also returns the month's energy in kWh (pv_kwh, load_kwh, import_kwh, export_kwh, self_consumed_kwh; load_kwh is null for a plant with no load meter) and co2_tons_avoided. badge says how firmly the month is priced: bill_grade (priced line by line from the linked tariff), estimate or default (priced at a blended or default rate). status is COMPLETE or INCOMPLETE and completeness lists the days with readings and the missing dates. note, when present, explains in plain words what limits the figure. A value that is not available is null, never 0. This reads the saving only: it does not generate or send a report document.",
+        "operationId": "get_savings",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "plant",
+            "required": true,
+            "schema": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "month",
+            "required": true,
+            "schema": {
+              "maxLength": 7,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "badge": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "bill_with_solar": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "bill_without_solar": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "co2_tons_avoided": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "completeness": {
+                          "properties": {
+                            "expected_days": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            },
+                            "missing_dates": {
+                              "items": {
+                                "type": "string"
+                              },
+                              "type": "array"
+                            },
+                            "percent": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            },
+                            "present_days": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "percent",
+                            "present_days",
+                            "expected_days",
+                            "missing_dates"
+                          ],
+                          "type": "object"
+                        },
+                        "currency": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "export_kwh": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "import_kwh": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "load_kwh": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "month": {
+                          "type": "string"
+                        },
+                        "note": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "plant_id": {
+                          "type": "string"
+                        },
+                        "pricing_source": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "pv_kwh": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "savings_pct_of_bill": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "savings_total": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "self_consumed_kwh": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "status": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "vat_included": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "plant_id",
+                        "month",
+                        "currency",
+                        "savings_total",
+                        "savings_pct_of_bill",
+                        "bill_without_solar",
+                        "bill_with_solar",
+                        "vat_included",
+                        "pv_kwh",
+                        "load_kwh",
+                        "import_kwh",
+                        "export_kwh",
+                        "self_consumed_kwh",
+                        "co2_tons_avoided",
+                        "status",
+                        "badge",
+                        "pricing_source",
+                        "completeness",
+                        "note"
+                      ],
+                      "type": "object"
+                    },
+                    "success": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_input, credential_in_url"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_token"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: insufficient_scope, permission_missing, ai_access_disabled, ai_access_not_available, account_not_eligible, org_suspended, sso_signin_required, ip_not_allowed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: not_found"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: method_not_allowed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: ambiguous_plant"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: too_large"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: rate_limited, quota_exceeded, too_many_concurrent"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: error"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: timeout"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get savings report figures"
+      }
+    },
+    "/v1/reports": {
+      "get": {
+        "description": "List recent report runs you can see, newest first: run id, report name, status, time and the names of the files each run produced. Optional since date (YYYY-MM-DD, default 30 days ago) and status (running, sent, empty, failed or ready). Results are paginated.",
+        "operationId": "list_reports",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "since",
+            "required": false,
+            "schema": {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "enum": [
+                "running",
+                "sent",
+                "empty",
+                "failed",
+                "ready"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "maxLength": 200,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "next_cursor": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "reports": {
+                          "items": {
+                            "properties": {
+                              "artifacts": {
+                                "items": {
+                                  "type": "string"
+                                },
+                                "type": "array"
+                              },
+                              "created_at": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "report_name": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "run_id": {
+                                "type": "string"
+                              },
+                              "status": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "run_id",
+                              "report_name",
+                              "status",
+                              "created_at",
+                              "artifacts"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "reports",
+                        "next_cursor"
+                      ],
+                      "type": "object"
+                    },
+                    "success": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_input, credential_in_url"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_token"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: insufficient_scope, permission_missing, ai_access_disabled, ai_access_not_available, account_not_eligible, org_suspended, sso_signin_required, ip_not_allowed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: not_found"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: method_not_allowed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: ambiguous_plant"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: too_large"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: rate_limited, quota_exceeded, too_many_concurrent"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: error"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: timeout"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List reports"
+      }
+    },
+    "/v1/reports/{run_id}/artifacts/{artifact}/download": {
+      "get": {
+        "description": "A download link for one file of a report run, from list_reports (run_id and the file name). The link works for at most 5 minutes, so give it to the person straight away.",
+        "operationId": "get_report_download",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "artifact",
+            "required": true,
+            "schema": {
+              "maxLength": 300,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "expires_at": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "url",
+                        "expires_at"
+                      ],
+                      "type": "object"
+                    },
+                    "success": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_input, credential_in_url"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_token"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: insufficient_scope, permission_missing, ai_access_disabled, ai_access_not_available, account_not_eligible, org_suspended, sso_signin_required, ip_not_allowed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: not_found"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: method_not_allowed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: ambiguous_plant"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: too_large"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: rate_limited, quota_exceeded, too_many_concurrent"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: error"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error. Codes: timeout"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get report download link"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.pvbiz.co.za"
+    }
+  ],
+  "x-generator": {
+    "script": "scripts/generate-openapi-public.js",
+    "zod": "4.6.7"
+  },
+  "x-ratelimit": {
+    "description": "See the API documentation for rate limits and quotas."
+  }
+}

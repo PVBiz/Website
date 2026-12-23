@@ -48,6 +48,8 @@ Read-only access. You share your plant with PVBiz on your inverter's own cloud p
 
 - [Connect PVBiz to Claude, ChatGPT, Grok and Claude Code](https://www.pvbiz.co.za/ai/): read-only access to an installer organisation's PVBiz data from AI tools over MCP (https://mcp.pvbiz.co.za/mcp, OAuth) or with a PVBiz API key. Off until the Organisation Admin switches it on; every call is logged for 180 days. Claude Code plugin: github.com/pvbiz-za/pvbiz-claude-plugin.
 - [PVBiz AI tools changelog](https://www.pvbiz.co.za/ai/changelog/): every change to the PVBiz MCP tools, newest first, and the compatibility promise: tool names never change, results only gain fields, inputs only get more permissive; a breaking change ships under a new tool name with 90 days' notice.
+- [PVBiz API for developers](https://www.pvbiz.co.za/developers/): the read-only REST API at https://api.pvbiz.co.za/v1 with a personal key or an organisation service account key: authentication, limits, errors and the compatibility promise (additive-only; breaking changes get a new path and 90 days of Deprecation/Sunset headers).
+- [PVBiz API reference](https://www.pvbiz.co.za/developers/reference/): every REST route, parameter, response field and error code, generated from the published OpenAPI file.
 
 ## Comparisons and tools
 

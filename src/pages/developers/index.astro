@@ -1,0 +1,224 @@
+---
+import Base from '../../layouts/Base.astro';
+import { breadcrumbs } from '../../data/brands';
+
+const exampleKey = 'pvbiz_EXAMPLEEXAMPLEEXAMPLEEXAMPLE00';
+const exampleCall = `curl -H "Authorization: Bearer ${exampleKey}" \\\n  https://api.pvbiz.co.za/v1/plants`;
+const exampleError = `{\n  "error": {\n    "code": "rate_limited",\n    "message": "Too many requests. Try again shortly.",\n    "request_id": "req-example-0001",\n    "retry_after_s": 12\n  }\n}`;
+---
+
+<Base
+  title="PVBiz API for developers"
+  description="Read your PVBiz plants, energy, alerts, forecasts, savings and reports over REST: authentication, limits, errors and the compatibility promise."
+  path="/developers/"
+  jsonLd={[breadcrumbs([{ name: 'Developers', path: '/developers/' }])]}
+>
+  <section class="page-head">
+    <div class="container">
+      <ol class="crumbs">
+        <li>
+          <a href="/">Home</a>
+        </li>
+        <li>Developers</li>
+      </ol>
+      <h1>PVBiz API for developers</h1>
+      <p class="answer">
+        Read your plants, energy, alerts, forecasts, savings and reports over REST. The API is
+        read-only, returns JSON and uses the same permissions as the PVBiz app. Every operation is
+        listed in the <a href="/developers/reference/">API reference</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-tight alt hairline-top" id="overview">
+    <div class="container">
+      <div class="prose">
+        <h2>Overview</h2>
+        <p>
+          The base URL is <code>https://api.pvbiz.co.za/v1</code>. The API answers
+          <code>GET</code> and <code>HEAD</code> requests only; any other method, including
+          <code>OPTIONS</code>, gets a 405. It sends no CORS headers, so a key cannot be used from a
+          browser page: call the API from your server. Responses are not cached (
+          <code>Cache-Control: no-store</code>) and carry an <code>X-Request-Id</code> header. Send
+          your own <code>x-request-id</code> of 8 to 64 characters (letters, digits,
+          <code>.</code>, <code>_</code> or <code>-</code>) to correlate a call with your logs.
+        </p>
+        <p>
+          A successful response looks like <code>{'{ "success": true, "data": … }'}</code>. An error
+          looks like
+          <code>{'{ "error": { "code", "message", "request_id" } }'}</code>.
+        </p>
+        <p>
+          Unknown or repeated parameters are rejected with <code>invalid_input</code>. A
+          <code>plants</code> parameter takes a comma-separated list of at most 50 plants. A call
+          covers at most 400 days, returns at most 100,000 characters and has 30 seconds to finish.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight hairline-top" id="quick-start">
+    <div class="container">
+      <div class="prose">
+        <h2>Quick start</h2>
+        <p>
+          Create a key, then send it in the <code>Authorization</code> header. The key below is a
+          placeholder and does not work.
+        </p>
+        <pre class="codeblock"><code>{exampleCall}</code></pre>
+        <p>
+          <code>GET /v1</code> and <code>GET /v1/openapi.json</code> need no key. For the routes,
+          parameters and response fields, see the <a href="/developers/reference/">API reference</a>
+          .
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight alt hairline-top" id="authentication">
+    <div class="container">
+      <div class="prose">
+        <h2>Authentication</h2>
+        <p>
+          Send the key as <code>Authorization: Bearer &lt;key&gt;</code>. Never put a key in a URL.
+          A request whose URL carries a parameter named <code>access_token</code>,
+          <code>api_key</code>, <code>apikey</code>, <code>key</code>, <code>token</code> or
+          <code>authorization</code>, or a value shaped like a PVBiz key, is rejected with
+          <code>credential_in_url</code>. OAuth tokens and session cookies are not accepted on the
+          API.
+        </p>
+        <h3>Personal keys</h3>
+        <p>
+          A personal key starts with <code>pvbiz_</code>. It is read-only and acts as the member who
+          created it, with that member's permissions and plants.
+        </p>
+        <h3>Service accounts</h3>
+        <p>
+          A service account key starts with <code>pvbiz_sa_</code>. The account belongs to the
+          organisation, not to a person, so it keeps working when staff change. An Organisation
+          Admin creates it, with two-step verification, and chooses:
+        </p>
+        <ul>
+          <li>the data areas it can read;</li>
+          <li>all plants, or a selection of plants;</li>
+          <li>optionally, the IP addresses it may be used from.</li>
+        </ul>
+        <p>
+          An account has at most two live keys. A key expires after 30, 90, 180 or 365 days, and is
+          shown once when it is created.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight hairline-top" id="limits">
+    <div class="container">
+      <div class="prose">
+        <h2>Limits</h2>
+        <ul>
+          <li>60 requests a minute per key.</li>
+          <li>
+            1,000 requests an hour and 5,000 a day per organisation. The day is the UTC day and
+            resets at 00:00 UTC.
+          </li>
+          <li>4 concurrent requests per key and 8 per organisation.</li>
+        </ul>
+        <p>PVBiz can set different limits for an individual organisation.</p>
+        <p>
+          A request over a limit gets a 429 with the code <code>rate_limited</code> (per minute or
+          per hour),
+          <code>quota_exceeded</code> (per day) or <code>too_many_concurrent</code>. Every 429
+          carries a <code>Retry-After</code> header and the same number of seconds as
+          <code>retry_after_s</code> inside the <code>error</code> object. Wait that long before
+          retrying.
+        </p>
+        <pre class="codeblock"><code>{exampleError}</code></pre>
+        <p>
+          Authenticated responses also carry <code>RateLimit-Policy</code> and
+          <code>RateLimit</code> headers, following
+          <code>draft-ietf-httpapi-ratelimit-headers-12</code>. On a 200, both headers list both
+          policies. On a 429, <code>RateLimit-Policy</code> lists both quotas and
+          <code>RateLimit</code> lists only the limiters that ran. These headers follow an Internet
+          draft and may change; rely on <code>Retry-After</code> and <code>retry_after_s</code>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight alt hairline-top" id="errors">
+    <div class="container">
+      <div class="prose">
+        <h2>Errors</h2>
+        <p>
+          The <code>code</code> in the error body is stable; the <code>message</code> is for people
+          and may be reworded. Quote the <code>request_id</code> when you contact support.
+        </p>
+        <ul>
+          <li>
+            <strong>400</strong> <code>invalid_input</code>, <code>credential_in_url</code>
+          </li>
+          <li>
+            <strong>401</strong> <code>invalid_token</code>, with a
+            <code>WWW-Authenticate: Bearer</code> header
+          </li>
+          <li>
+            <strong>403</strong> <code>insufficient_scope</code>, <code>permission_missing</code>,
+            <code>ai_access_disabled</code>, <code>ai_access_not_available</code>,
+            <code>account_not_eligible</code>, <code>org_suspended</code>,
+            <code>sso_signin_required</code>, <code>ip_not_allowed</code>
+          </li>
+          <li>
+            <strong>404</strong> <code>not_found</code>
+          </li>
+          <li>
+            <strong>405</strong> <code>method_not_allowed</code>
+          </li>
+          <li>
+            <strong>409</strong> <code>ambiguous_plant</code>
+          </li>
+          <li>
+            <strong>422</strong> <code>too_large</code>
+          </li>
+          <li>
+            <strong>429</strong> <code>rate_limited</code>, <code>quota_exceeded</code>,
+            <code>too_many_concurrent</code>
+          </li>
+          <li>
+            <strong>500</strong> <code>error</code>
+          </li>
+          <li>
+            <strong>504</strong> <code>timeout</code>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight hairline-top" id="compatibility">
+    <div class="container">
+      <div class="prose">
+        <h2>Compatibility promise</h2>
+        <ul>
+          <li>
+            <strong>Responses only gain fields.</strong> A field is never renamed, removed or given
+            a different type.
+          </li>
+          <li>
+            <strong>Inputs only get more permissive,</strong> and a default never changes.
+          </li>
+          <li>
+            <strong>Breaking changes get a new path.</strong> The old path keeps working for at
+            least 90 days after the announcement in the
+            <a href="/ai/changelog/">changelog</a>, and during that time answers with
+            <code>Deprecation</code> and <code>Sunset</code> headers.
+          </li>
+        </ul>
+        <p>
+          Every release is checked by an automated test that compares the published OpenAPI file
+          with the last published version. Next: the{' '}
+          <a href="/developers/reference/">API reference</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
