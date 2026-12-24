@@ -13,6 +13,7 @@ import {
   TERMS,
   TWITTER,
 } from '../data/brands';
+import { consentEnabled } from '../data/consent';
 const top5 = (await brandLinks()).slice(0, 5);
 ---
 
@@ -156,6 +157,16 @@ const top5 = (await brandLinks()).slice(0, 5);
         <li>
           <a href={TERMS}>Terms of service</a>
         </li>
+        <li>
+          <a href="/cookies/">Cookies</a>
+        </li>
+        {consentEnabled() && (
+          <li>
+            <button type="button" class="link-btn" data-consent-open>
+              Cookie settings
+            </button>
+          </li>
+        )}
         <li>
           <a href="/accountdata">Account data</a>
         </li>

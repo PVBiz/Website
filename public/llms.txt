@@ -64,6 +64,6 @@ Read-only access. You share your plant with PVBiz on your inverter's own cloud p
 
 ## Optional
 
-- [Privacy policy](https://www.pvbiz.co.za/privacy-policy.html)
+- [Privacy policy](https://www.pvbiz.co.za/privacy-policy)
 - [Account data and deletion](https://www.pvbiz.co.za/accountdata.html)
 - [Terms of service](https://app.pvbiz.co.za/legal/terms)

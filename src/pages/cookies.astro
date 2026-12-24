@@ -1,0 +1,133 @@
+---
+import Base from '../layouts/Base.astro';
+import { EMAIL, breadcrumbs } from '../data/brands';
+import { CONSENT_MONTHS, consentCategories, type CookieRow } from '../data/consent';
+
+const cats = consentCategories();
+const optional = cats.flatMap((c) => c.cookies.map((row) => ({ ...row, category: c.label })));
+
+const necessary: (CookieRow & { category: string })[] = [
+  {
+    name: 'pvbiz-consent',
+    provider: 'PVBiz (stored in your browser, not a cookie)',
+    purpose: 'Remembers your cookie choice so we do not ask again',
+    lasts: `${CONSENT_MONTHS} months`,
+    category: 'Necessary',
+  },
+  {
+    name: '__cf_bm',
+    provider: 'Cloudflare, our host',
+    purpose: 'Set only if Cloudflare needs to tell people from bots; protects the site',
+    lasts: '30 minutes',
+    category: 'Necessary',
+  },
+];
+const rows = [...necessary, ...optional];
+const updated = '13 December 2026';
+---
+
+<Base
+  title="Cookies on www.pvbiz.co.za - PVBiz"
+  description="Which cookies www.pvbiz.co.za uses, why, for how long, and how to change your choice. No optional cookie is set without your consent."
+  path="/cookies/"
+  jsonLd={[breadcrumbs([{ name: 'Cookies', path: '/cookies/' }])]}
+>
+  <section class="page-head">
+    <div class="container">
+      <ol class="crumbs">
+        <li>
+          <a href="/">Home</a>
+        </li>
+        <li>Cookies</li>
+      </ol>
+      <h1>Cookies</h1>
+      <p class="answer">
+        {cats.length === 0
+          ? 'This site sets no tracking cookies. There is nothing to accept, so we do not show a cookie banner.'
+          : 'This site sets no optional cookie until you say yes. Saying no changes nothing about how the site works.'}
+      </p>
+      {cats.length > 0 && (
+        <div class="hero-cta">
+          <button type="button" class="btn btn-primary" data-consent-open>
+            Change your cookie settings
+          </button>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section-tight hairline-top">
+    <div class="container">
+      <div class="section-head">
+        <h2>What this site stores</h2>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Type</th>
+            <th scope="col">Set by and why</th>
+            <th scope="col">Lasts</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <td>
+                <code>{r.name}</code>
+              </td>
+              <td>{r.category}</td>
+              <td>
+                {r.provider}. {r.purpose}.
+              </td>
+              <td class="nowrap">{r.lasts}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <div class="prose">
+        <h2>Visitor statistics without cookies</h2>
+        <p>
+          We count visits with Cloudflare Web Analytics, which uses no cookies, stores nothing in
+          your browser and does not follow you across sites. It needs no consent.
+        </p>
+
+        <h2>Your choice</h2>
+        {cats.length > 0 ? (
+          <>
+            <p>
+              Optional cookies are off until you accept them. Change your mind at any time with{' '}
+              <strong>Cookie settings</strong> at the bottom of every page; when you withdraw, we
+              remove those cookies straight away. We ask again after {CONSENT_MONTHS} months, or
+              sooner if we add a new tool.
+            </p>
+            <p>
+              If your browser sends a Global Privacy Control signal, we take that as a no and do not
+              ask.
+            </p>
+          </>
+        ) : (
+          <p>
+            If we ever add analytics cookies, they will stay off until you accept them, and this
+            page will list each one.
+          </p>
+        )}
+
+        <h2>The PVBiz app</h2>
+        <p>
+          The app at app.pvbiz.co.za is a separate service with its own sign-in cookies, which it
+          needs to keep you signed in. It is covered by the{' '}
+          <a href="https://app.pvbiz.co.za/legal/privacy">PVBiz privacy policy</a>.
+        </p>
+
+        <h2>Questions</h2>
+        <p>
+          Write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. See also our{' '}
+          <a href="/privacy-policy">privacy policy</a>.
+        </p>
+        <p>Last updated {updated}.</p>
+      </div>
+    </div>
+  </section>
+</Base>
