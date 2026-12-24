@@ -42,6 +42,8 @@ const CONNECT: Record<string, string> = {
   'canadian-solar':
     'A Canadian Solar SmartEnergy Portal (EU) username and password, added on the PVBiz Installer Platform. Available on the Installer Platform today.',
   sma: 'An SMA ID email and password without two-factor sign-in, for plants on Sunny Portal powered by ennexOS, added on the PVBiz Installer Platform. Monitoring only. Available on the Installer Platform today.',
+  alphaess:
+    'An AlphaESS Open API Developer ID (AppId) and Developer key (AppSecret), added on the PVBiz Installer Platform. Monitoring only. Available on the Installer Platform today.',
 };
 
 const FAQ = [
@@ -55,7 +57,7 @@ const FAQ = [
   },
   {
     q: 'Can I mix brands in one subscription?',
-    a: `Yes. A homeowner subscription covers two plants on any of the 10 brands and platforms homeowners can connect, and the Installer Platform puts a whole mixed fleet on all 17 in one view: ${BRAND_NAMES}.`,
+    a: `Yes. A homeowner subscription covers two plants on any of the 10 brands and platforms homeowners can connect, and the Installer Platform puts a whole mixed fleet on all 18 in one view: ${BRAND_NAMES}.`,
   },
   {
     q: 'My brand is not listed. Can you add it?',
@@ -65,8 +67,8 @@ const FAQ = [
 ---
 
 <Base
-  title="Integrations - 17 inverter brands and platforms PVBiz monitors"
-  description="PVBiz connects to 17 inverter brands and platforms, including Sunsynk, Deye, Solis, Huawei and SolarEdge. See how each connects and what data is read."
+  title="Integrations - 18 inverter brands and platforms PVBiz monitors"
+  description="PVBiz connects to 18 inverter brands and platforms, including Sunsynk, Deye, Solis, Huawei and SolarEdge. See how each connects and what data is read."
   path="/integrations/"
   jsonLd={[
     {
@@ -92,9 +94,9 @@ const FAQ = [
         </li>
         <li>Integrations</li>
       </ol>
-      <h1>17 inverter brands and platforms, one app.</h1>
+      <h1>18 inverter brands and platforms, one app.</h1>
       <p class="answer">
-        PVBiz monitors solar plants on 17 inverter brands and platforms through read-only sharing on
+        PVBiz monitors solar plants on 18 inverter brands and platforms through read-only sharing on
         the manufacturer's own cloud or your own portal login. No hardware, and inverter settings
         change only on Sunsynk, only if you allow it. From R55 a month for up to two plants.
       </p>
@@ -150,10 +152,11 @@ const FAQ = [
         <li>
           <h3>Or add your own portal login</h3>
           <p>
-            Add your portal login (or an API token, for Growatt and Victron VRM) under Integrations,
-            see every plant it can reach, and choose which to sync. Atess, Huawei FusionSolar,
-            Canadian Solar, GoodWe and Sungrow are available on the PVBiz Installer Platform today.
-            Passwords are write-only and never shown again.
+            Add your portal login (or an API token, for Growatt and Victron VRM, or an AppId and
+            AppSecret, for AlphaESS) under Integrations, see every plant it can reach, and choose
+            which to sync. Atess, Huawei FusionSolar, Canadian Solar, GoodWe, Sungrow and AlphaESS
+            are available on the PVBiz Installer Platform today. Passwords are write-only and never
+            shown again.
           </p>
         </li>
         <li>
