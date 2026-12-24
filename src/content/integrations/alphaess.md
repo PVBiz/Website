@@ -2,7 +2,7 @@
 installerOnly: true
 name: AlphaESS
 logo: /img/brands/alphaess.svg
-logoWidth: 120
+logoWidth: 124
 logoHeight: 36
 answer: 'PVBiz reads your AlphaESS systems through the AlphaESS Open API, refreshing solar, load, grid and battery figures about every 5 minutes and keeping daily, monthly and yearly totals, monitoring only.'
 description: AlphaESS monitoring with PVBiz. Connect the AlphaESS Open API for live solar, load, grid and battery figures, 15-minute history and alerts. Read-only.

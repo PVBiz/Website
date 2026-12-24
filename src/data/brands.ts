@@ -90,7 +90,7 @@ export const BRANDS: Brand[] = [
     width: 98,
     height: 61,
   },
-  { name: 'AlphaESS', slug: 'alphaess', logo: '/img/brands/alphaess.svg', width: 120, height: 36 },
+  { name: 'AlphaESS', slug: 'alphaess', logo: '/img/brands/alphaess.svg', width: 124, height: 36 },
 ];
 
 export const BRAND_NAMES = BRANDS.map((b) => b.name).join(', ');
