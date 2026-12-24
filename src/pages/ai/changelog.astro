@@ -86,6 +86,47 @@ const supportMail = `mailto:${EMAIL}?subject=${encodeURIComponent('PVBiz AI tool
       <div class="prose">
         <h2>Changes</h2>
 
+        <h3 id="2026-12-24">24 December 2026</h3>
+        <ul>
+          <li>
+            Access to report files is tighter, in the AI tools (<code>list_reports</code> and
+            <code>get_report_download</code>) and in the REST API. Some connections that could
+            download a file before no longer can. Tool names and result fields are unchanged.
+          </li>
+          <li>
+            Six reports can show money: Energy report, Monthly performance report, Savings
+            statement, Energy summary, Monthly Summary (also shown as Fleet monthly summary) and
+            O&amp;M Operations. Their files now need permission to read savings and tariff figures.
+            Without it they are not listed, and a download is refused.
+          </li>
+          <li>
+            If you use a personal API key without that permission, create a new key with "Include
+            savings and tariff figures" ticked. It cannot be added to an existing key.
+          </li>
+          <li>
+            If you use an AI tool that was connected without it, connect the tool again and allow
+            savings and tariff figures.
+          </li>
+          <li>
+            If you use a service account, an Organisation Admin ticks "Savings and tariffs" on the
+            account. Your key stays the same.
+          </li>
+          <li>
+            Your PVBiz role still applies. A Technician cannot download the Energy report or the
+            Monthly Summary Excel file this way, even with the permission. Service accounts cannot
+            download the Monthly Summary Excel file; the PDF is allowed.
+          </li>
+          <li>
+            The files of a report that someone ran only for themselves (sent to their own address,
+            or downloaded) are now available only to that person's own key or AI connection. Service
+            accounts never see these files.
+          </li>
+          <li>
+            A report can therefore show as sent with no files listed. Reports that show no money and
+            were scheduled or sent to chosen recipients need no new permission.
+          </li>
+        </ul>
+
         <h3 id="2026-12-22">22 December 2026</h3>
         <ul>
           <li>Published this changelog and the compatibility promise. No tool changes.</li>

@@ -3735,7 +3735,7 @@
     },
     "/v1/reports": {
       "get": {
-        "description": "List recent report runs you can see, newest first: run id, report name, status, time and the names of the files each run produced. Optional since date (YYYY-MM-DD, default 30 days ago) and status (running, sent, empty, failed or ready). Results are paginated.",
+        "description": "List recent report runs you can see, newest first: run id, report name, status, time and the names of the files you may download. A run can list no files, even when its report was sent: the list leaves out any file you may not download. Optional since date (YYYY-MM-DD, default 30 days ago) and status (running, sent, empty, failed or ready). Results are paginated.",
         "operationId": "list_reports",
         "parameters": [
           {
