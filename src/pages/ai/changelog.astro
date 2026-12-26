@@ -86,6 +86,24 @@ const supportMail = `mailto:${EMAIL}?subject=${encodeURIComponent('PVBiz AI tool
       <div class="prose">
         <h2>Changes</h2>
 
+        <h3 id="2026-12-26">26 December 2026</h3>
+        <ul>
+          <li>
+            <code>get_performance</code>: a month's <code>ratio_pct</code> now compares only the
+            days that have both a measured reading and a forecast. A month with some days missing
+            can therefore show a ratio where it was empty before. It stays empty when fewer than
+            half the days of the month have both.
+          </li>
+          <li>
+            <code>ratio_pct</code> is now empty for a day or month that has not ended yet. For a
+            month it can differ from <code>pv_kwh</code> divided by <code>forecast_p50_kwh</code>.
+          </li>
+          <li>
+            Field names and types are unchanged, and the REST API gives the same figures. A
+            connected client does not have to do anything.
+          </li>
+        </ul>
+
         <h3 id="2026-12-24">24 December 2026</h3>
         <ul>
           <li>
