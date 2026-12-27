@@ -86,6 +86,19 @@ const supportMail = `mailto:${EMAIL}?subject=${encodeURIComponent('PVBiz AI tool
       <div class="prose">
         <h2>Changes</h2>
 
+        <h3 id="2026-12-27">27 December 2026</h3>
+        <ul>
+          <li>
+            <code>list_alerts</code>: the description now says which days <code>from</code> and{' '}
+            <code>to</code> mean. They are whole days in the time zone of your PVBiz profile (South
+            African time when it has none, and for API keys), not in each plant's own zone. For a
+            plant elsewhere, an alert near midnight can fall on the day before or after.
+          </li>
+          <li>
+            Only the text changed. The tool and the REST API return the same alerts as before.
+          </li>
+        </ul>
+
         <h3 id="2026-12-26">26 December 2026</h3>
         <ul>
           <li>

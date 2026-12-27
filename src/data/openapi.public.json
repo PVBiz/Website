@@ -313,7 +313,7 @@
     },
     "/v1/alerts": {
       "get": {
-        "description": "List alerts (events) on the plants you can see, newest first, as the PVBiz Events page shows them. Filter by status (open by default, in_progress, active for open or in progress, closed or all), severity, type (e.g. plant_offline), plant and a from/to date (YYYY-MM-DD). symptoms=collapsed hides an alert grouped under an open root cause that is itself in the result, and gives each row related_count. Results are paginated.",
+        "description": "List alerts (events) on the plants you can see, newest first, as the PVBiz Events page shows them. Filter by status (open by default, in_progress, active for open or in progress, closed or all), severity, type (e.g. plant_offline), plant and a from/to date (YYYY-MM-DD). from and to are whole days in the time zone of your PVBiz profile (South African time when it has none, and for API keys), not in each plant's own zone: for a plant elsewhere, an alert near midnight can fall on the day before or after. symptoms=collapsed hides an alert grouped under an open root cause that is itself in the result, and gives each row related_count. Results are paginated.",
         "operationId": "list_alerts",
         "parameters": [
           {
