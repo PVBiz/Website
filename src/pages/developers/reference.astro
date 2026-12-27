@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import ApiReference from '../../components/ApiReference.astro';
+import { breadcrumbs } from '../../data/brands';
+import spec from '../../data/openapi.public.json';
+
+const exampleKey = 'pvbiz_sa_EXAMPLEEXAMPLEEXAMPLEEXAMPLEEXAMPLEEXAMPLE0_000000';
+const exampleCall = `curl -H "Authorization: Bearer ${exampleKey}" \\\n  https://api.pvbiz.co.za/v1/plants`;
+---
+
+<Base
+  title="PVBiz API reference"
+  description="Every operation of the PVBiz REST API: routes, parameters, response fields and error codes, generated from the published OpenAPI file."
+  path="/developers/reference/"
+  jsonLd={[
+    breadcrumbs([
+      { name: 'Developers', path: '/developers/reference/' },
+      { name: 'API reference', path: '/developers/reference/' },
+    ]),
+  ]}
+>
+  <section class="page-head">
+    <div class="container">
+      <ol class="crumbs">
+        <li>
+          <a href="/">Home</a>
+        </li>
+        <li>Developers</li>
+        <li>API reference</li>
+      </ol>
+      <h1>PVBiz API reference</h1>
+      <p class="answer">
+        Read your plants, energy, alerts, forecasts, savings and reports over REST. This page is
+        generated from the same OpenAPI file the API publishes at <code>/v1/openapi.json</code>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-tight alt hairline-top">
+    <div class="container">
+      <div class="prose">
+        <h2>Calling the API</h2>
+        <p>
+          The base URL is <code>{spec.servers[0].url}/v1</code>. Send your key in the
+          <code>Authorization: Bearer</code> header. Successful responses look like
+          <code>{'{ "success": true, "data": … }'}</code>; errors look like
+          <code>{'{ "error": { "code", "message", "request_id" } }'}</code>.
+        </p>
+        <pre class="codeblock"><code>{exampleCall}</code></pre>
+        <p>The key above is a placeholder and does not work.</p>
+      </div>
+      <ApiReference spec={spec} />
+    </div>
+  </section>
+</Base>

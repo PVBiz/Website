@@ -1,0 +1,254 @@
+---
+interface Schema {
+  $ref?: string;
+  type?: string | string[];
+  enum?: unknown[];
+  const?: unknown;
+  description?: string;
+  format?: string;
+  minimum?: number;
+  maximum?: number;
+  minLength?: number;
+  maxLength?: number;
+  default?: unknown;
+  properties?: Record<string, Schema>;
+  required?: string[];
+  items?: Schema;
+  anyOf?: Schema[];
+  oneOf?: Schema[];
+  exclusiveMinimum?: number;
+}
+
+interface Parameter {
+  name: string;
+  in: string;
+  required?: boolean;
+  description?: string;
+  schema?: Schema;
+}
+
+interface Response {
+  description?: string;
+  content?: Record<string, { schema?: Schema }>;
+}
+
+interface Operation {
+  operationId?: string;
+  summary?: string;
+  description?: string;
+  parameters?: Parameter[];
+  responses?: Record<string, Response>;
+  security?: object[];
+}
+
+interface Spec {
+  info: { title: string; version: string };
+  servers?: { url: string }[];
+  paths: Record<string, Record<string, Operation>>;
+  components?: { schemas?: Record<string, Schema> };
+}
+
+interface Props {
+  spec: object;
+}
+
+interface Field {
+  path: string;
+  type: string;
+  required: boolean;
+  note: string;
+}
+
+const spec = Astro.props.spec as Spec;
+
+function resolve(schema: Schema | undefined): Schema {
+  let current = schema ?? {};
+  for (let hops = 0; current.$ref && hops < 10; hops += 1) {
+    const name = current.$ref.replace('#/components/schemas/', '');
+    current = spec.components?.schemas?.[name] ?? {};
+  }
+  return current;
+}
+
+function variantsOf(schema: Schema): Schema[] {
+  return (schema.anyOf ?? schema.oneOf ?? []).map((variant) => resolve(variant));
+}
+
+function typeOf(schema: Schema): string {
+  const variants = variantsOf(schema);
+  if (variants.length > 0) return [...new Set(variants.map(typeOf))].join(' or ');
+  if (schema.const !== undefined) return JSON.stringify(schema.const);
+  const base = Array.isArray(schema.type) ? schema.type.join(' or ') : (schema.type ?? 'any');
+  return schema.format ? `${base} (${schema.format})` : base;
+}
+
+function noteOf(schema: Schema): string {
+  const parts: string[] = [];
+  if (schema.description) parts.push(schema.description);
+  if (schema.enum) parts.push(`One of: ${schema.enum.map(String).join(', ')}.`);
+  if (schema.minimum !== undefined) parts.push(`Minimum ${schema.minimum}.`);
+  if (schema.exclusiveMinimum !== undefined) parts.push(`Greater than ${schema.exclusiveMinimum}.`);
+  if (schema.maximum !== undefined) parts.push(`Maximum ${schema.maximum}.`);
+  if (schema.maxLength !== undefined) parts.push(`Up to ${schema.maxLength} characters.`);
+  if (schema.default !== undefined) parts.push(`Default ${String(schema.default)}.`);
+  return parts.join(' ');
+}
+
+function flatten(schema: Schema | undefined, prefix: string, isRequired: boolean): Field[] {
+  const node = resolve(schema);
+  const fields: Field[] = [];
+  if (prefix) {
+    fields.push({ path: prefix, type: typeOf(node), required: isRequired, note: noteOf(node) });
+  }
+  if (node.properties) {
+    const required = new Set(node.required ?? []);
+    for (const [name, child] of Object.entries(node.properties)) {
+      fields.push(...flatten(child, prefix ? `${prefix}.${name}` : name, required.has(name)));
+    }
+  }
+  for (const variant of variantsOf(node)) {
+    fields.push(...flatten(variant, prefix, isRequired).slice(prefix ? 1 : 0));
+  }
+  if (node.items) {
+    fields.push(...flatten(node.items, `${prefix}[]`, true).slice(prefix ? 1 : 0));
+  }
+  return fields;
+}
+
+const base = spec.servers?.[0]?.url ?? '';
+
+const operations = Object.entries(spec.paths).flatMap(([path, methods]) =>
+  Object.entries(methods).flatMap(([method, op]) => {
+    if (!op.operationId) return [];
+    const ok = op.responses?.['200']?.content?.['application/json']?.schema;
+    const errors = Object.entries(op.responses ?? {})
+      .filter(([status]) => status !== '200')
+      .map(([status, response]) => ({
+        status,
+        codes: (response.description ?? '').replace(/^Error\.\s*Codes:\s*/, ''),
+      }));
+    return [
+      {
+        id: op.operationId,
+        method: method.toUpperCase(),
+        path,
+        summary: op.summary ?? op.operationId,
+        description: op.description ?? '',
+        keyless: (op.security ?? []).length === 0,
+        parameters: op.parameters ?? [],
+        fields: flatten(ok, '', true),
+        errors,
+      },
+    ];
+  })
+);
+---
+
+<div class="api-reference">
+  <nav aria-label="Operations">
+    <ul class="api-reference-index">
+      {operations.map((op) => (
+        <li>
+          <a href={`#${op.id}`}>
+            <code>
+              {op.method} {op.path}
+            </code>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  {operations.map((op) => (
+    <section class="api-reference-op prose" id={op.id}>
+      <h2>{op.summary}</h2>
+      <p>
+        <code>
+          {op.method} {base}
+          {op.path}
+        </code>
+      </p>
+      {op.description && <p>{op.description}</p>}
+      {op.keyless && <p>No key needed for this route.</p>}
+
+      {op.parameters.length > 0 && (
+        <>
+          <h3>Parameters</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">In</th>
+                <th scope="col">Type</th>
+                <th scope="col">Required</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {op.parameters.map((param) => {
+                const schema = resolve(param.schema);
+                return (
+                  <tr>
+                    <td>{param.name}</td>
+                    <td>{param.in}</td>
+                    <td>{typeOf(schema)}</td>
+                    <td>{param.required ? 'yes' : 'no'}</td>
+                    <td>{[param.description, noteOf(schema)].filter(Boolean).join(' ')}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </>
+      )}
+
+      {op.fields.length > 0 && (
+        <>
+          <h3>Response fields</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Field</th>
+                <th scope="col">Type</th>
+                <th scope="col">Always present</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {op.fields.map((field) => (
+                <tr>
+                  <td>{field.path}</td>
+                  <td>{field.type}</td>
+                  <td>{field.required ? 'yes' : 'no'}</td>
+                  <td>{field.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      )}
+
+      {op.errors.length > 0 && (
+        <>
+          <h3>Errors</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Status</th>
+                <th scope="col">Codes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {op.errors.map((err) => (
+                <tr>
+                  <td>{err.status}</td>
+                  <td>{err.codes}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      )}
+    </section>
+  ))}
+</div>

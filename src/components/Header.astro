@@ -6,7 +6,7 @@ import { brandLinks } from '../data/links';
 const path = Astro.url.pathname;
 const current = (p: string) => (path === p ? 'page' : undefined);
 const brands = await brandLinks();
-const cols = [brands.slice(0, 5), brands.slice(5, 10), brands.slice(10)];
+const cols = [brands.slice(0, 6), brands.slice(6, 12), brands.slice(12)];
 ---
 
 <a class="skip-link visually-hidden" href="#main">
@@ -162,7 +162,7 @@ const cols = [brands.slice(0, 5), brands.slice(5, 10), brands.slice(10)];
             </svg>
           </button>
           <div class="menu menu-wide" id="menu-integrations">
-            <p class="menu-group-title">17 inverter brands and platforms</p>
+            <p class="menu-group-title">18 inverter brands and platforms</p>
             <div class="menu-cols cols-3">
               {cols.map((col) => (
                 <ul class="menu-list">

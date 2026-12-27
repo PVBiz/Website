@@ -56,8 +56,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       customPages: LEGACY_PAGES,
-      // /ai/ stays out until AI & API access opens to every installer org (backlog I-0790).
-      filter: (page) => !page.endsWith('/404/') && !page.endsWith('/ai/'),
+      filter: (page) => !page.endsWith('/404/'),
       serialize(item) {
         item.lastmod = lastmodFor(item.url);
         return item;
