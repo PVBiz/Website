@@ -1101,10 +1101,11 @@ ol {
 }
 
 .shot figure img {
+  /* Always full width, natural height: a taller capture runs off the bottom of the screen,
+     a shorter one (plant-dashboard is 1206x1040) leaves the screen's dark fill below it.
+     object-fit: cover cropped the shorter one at both sides. */
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
+  height: auto;
 }
 
 .shot h3 {
@@ -1568,6 +1569,11 @@ ol {
   color: var(--ink-3);
 }
 
+/* --ink-3 fails contrast on the night panel (axe color-contrast). */
+.contact-grid .panel-night dt {
+  color: var(--night-ink-3);
+}
+
 .contact-grid dd {
   margin: 0.15rem 0 0;
   font-size: var(--t-lg);
@@ -1598,6 +1604,14 @@ ol {
 .data-table td:first-child {
   font-weight: 600;
   white-space: nowrap;
+}
+
+.data-table .nowrap {
+  white-space: nowrap;
+}
+
+.data-table + .prose {
+  margin-top: 2.5rem;
 }
 
 .prose {
@@ -3218,4 +3232,260 @@ ol {
   margin-top: 0.875rem;
   font-size: var(--t-xs);
   color: var(--ink-3);
+}
+
+/* ---------- Cookie consent (src/components/CookieConsent.astro) ----------
+   A small card in the corner, never a wall: no overlay and no scroll lock.
+   Accept and Reject share one style on purpose. */
+.cc {
+  position: fixed;
+  z-index: 60;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-lg);
+  background: var(--night-2);
+  color: var(--night-ink-2);
+  border: 1px solid var(--night-hair);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+  font-size: var(--t-xs);
+  line-height: 1.5;
+}
+
+.cc[hidden] {
+  display: none;
+}
+
+.cc-text {
+  margin: 0;
+}
+
+.cc-text strong {
+  color: var(--night-ink);
+  font-weight: 600;
+}
+
+.cc-text a {
+  color: var(--amber);
+}
+
+.cc-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.cc-btn {
+  flex: 1 1 0;
+  min-height: 40px;
+  padding: 0 1rem;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: transparent;
+  color: var(--night-ink);
+  font: inherit;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+
+.cc-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--night-ink);
+}
+
+.cc-link {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--night-ink-2);
+  font: inherit;
+  font-size: var(--t-sm);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+.cc-link:hover {
+  color: var(--night-ink);
+}
+
+.cc :focus-visible {
+  outline-color: var(--amber);
+}
+
+@media (min-width: 640px) {
+  .cc {
+    right: auto;
+    left: 20px;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    width: 380px;
+    padding: 1rem 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cc:not([hidden]) {
+    animation: cc-in 240ms ease-out;
+  }
+
+  .cc[data-leaving='true'] {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease;
+  }
+
+  @keyframes cc-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+}
+
+/* Settings dialog */
+.cc-dialog {
+  width: min(480px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow-menu);
+}
+
+.cc-dialog::backdrop {
+  background: rgba(11, 12, 14, 0.45);
+}
+
+.cc-form {
+  padding: 1.5rem;
+}
+
+.cc-form h2 {
+  margin: 0;
+  font-size: var(--t-xl);
+}
+
+.cc-lede {
+  margin: 0.35rem 0 0;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+
+.cc-cats {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--hair);
+}
+
+.cc-cats li {
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--hair);
+}
+
+.cc-cats p {
+  margin: 0.25rem 0 0;
+  color: var(--ink-3);
+  font-size: var(--t-sm);
+}
+
+.cc-cat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+label.cc-cat-head {
+  cursor: pointer;
+}
+
+.cc-cat-label {
+  font-weight: 600;
+}
+
+.cc-always {
+  color: var(--ok);
+  font-size: var(--t-xs);
+  font-weight: 600;
+}
+
+/* A plain checkbox drawn as a switch; still a native input for keyboards and screen readers. */
+.cc-switch {
+  appearance: none;
+  flex: 0 0 auto;
+  position: relative;
+  width: 44px;
+  height: 26px;
+  margin: 0;
+  border-radius: var(--radius-pill);
+  background: var(--hair-strong);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.cc-switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform 150ms ease;
+}
+
+.cc-switch:checked {
+  background: var(--ok);
+}
+
+.cc-switch:checked::after {
+  transform: translateX(18px);
+}
+
+.cc-dialog-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.cc-dialog-actions .btn {
+  padding-inline: 0.5rem;
+}
+
+.cc-foot {
+  margin: 1rem 0 0;
+  font-size: var(--t-sm);
+}
+
+/* Footer "Cookie settings": a button that reads as a footer link. */
+.link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+.footer-bottom .link-btn {
+  color: var(--night-ink-3);
 }

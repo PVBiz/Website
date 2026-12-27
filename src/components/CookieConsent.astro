@@ -1,0 +1,85 @@
+---
+/**
+ * Cookie banner and settings dialog. Rendered only when an optional tool is configured in
+ * src/data/consent.ts. Designed not to get in the way:
+ *  - a small card in the corner, never a wall: no overlay, no scroll lock, no focus theft;
+ *  - it appears once the page has loaded, so it never delays the first paint;
+ *  - Accept and Reject look the same and take one click each;
+ *  - the answer is remembered for CONSENT_MONTHS, and Global Privacy Control counts as a no.
+ */
+import { CONSENT_MONTHS, CONSENT_VERSION, TRACKING, consentCategories } from '../data/consent';
+
+const cats = consentCategories();
+---
+
+{cats.length > 0 && (
+  <>
+    <section class="cc" id="cc-banner" aria-label="Cookie choice" hidden>
+      <p class="cc-text">
+        <strong>Cookies, only if you say yes.</strong> We would like to use analytics cookies to see
+        which pages help people. Nothing is set until you choose. <a href="/cookies/">Details</a>
+      </p>
+      <div class="cc-actions">
+        <button type="button" class="cc-btn" data-cc="reject">
+          Reject
+        </button>
+        <button type="button" class="cc-btn" data-cc="accept">
+          Accept
+        </button>
+        <button type="button" class="cc-link" data-cc="choose">
+          Choose
+        </button>
+      </div>
+    </section>
+
+    <dialog class="cc-dialog" id="cc-dialog" aria-labelledby="cc-title">
+      <form method="dialog" class="cc-form">
+        <h2 id="cc-title">Cookie settings</h2>
+        <p class="cc-lede">
+          Choose what this site may use. You can change this at any time from the footer.
+        </p>
+        <ul class="cc-cats">
+          <li>
+            <div class="cc-cat-head">
+              <span class="cc-cat-label">Necessary</span>
+              <span class="cc-always">Always on</span>
+            </div>
+            <p>Remembers this choice. Nothing else, and nothing that follows you.</p>
+          </li>
+          {cats.map((c) => (
+            <li>
+              <label class="cc-cat-head">
+                <span class="cc-cat-label">{c.label}</span>
+                <input type="checkbox" class="cc-switch" name={c.id} role="switch" />
+              </label>
+              <p>{c.summary}</p>
+            </li>
+          ))}
+        </ul>
+        <div class="cc-dialog-actions">
+          <button type="submit" class="btn btn-secondary" value="reject">
+            Reject all
+          </button>
+          <button type="submit" class="btn btn-secondary" value="save">
+            Save
+          </button>
+          <button type="submit" class="btn btn-secondary" value="accept">
+            Accept all
+          </button>
+        </div>
+        <p class="cc-foot">
+          <a href="/cookies/">Every cookie, listed</a>
+        </p>
+      </form>
+    </dialog>
+
+    <script
+      is:inline
+      src="/js/consent.js"
+      defer
+      data-ga4={TRACKING.ga4Id}
+      data-version={CONSENT_VERSION}
+      data-months={CONSENT_MONTHS}
+    />
+  </>
+)}

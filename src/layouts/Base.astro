@@ -2,6 +2,7 @@
 import '../styles/site.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import CookieConsent from '../components/CookieConsent.astro';
 import { SITE } from '../data/brands';
 
 interface Preload {
@@ -94,6 +95,7 @@ if (description.length < 25 || description.length > 158) {
       <slot />
     </main>
     <Footer />
+    <CookieConsent />
     <script is:inline src="/js/site.js" defer></script>
   </body>
 </html>
