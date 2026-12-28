@@ -4,13 +4,15 @@ logo: /img/brands/deye.svg
 logoWidth: 120
 logoHeight: 36
 answer: "PVBiz reads your plant's solar, load, battery and grid figures from Deye Cloud about every five minutes and refreshes energy totals hourly, read-only."
-description: Deye monitoring with PVBiz. Share your plant from Deye Cloud or add your own app credentials for live flow, battery and grid alerts, history and reports.
-connectionMethod: Share the plant with the PVBiz account shown in the app from Deye Cloud, or add your own Deye developer app credentials. Available to homeowners today.
+description: Deye monitoring with PVBiz. Share your plant from Deye Cloud for live flow, battery and grid alerts, history and reports. Read-only.
+connectionMethod: Share the plant with admin@pvbiz.co.za from Deye Cloud, then give PVBiz your inverter serial number. Installers add a Deye Cloud login with developer keys. Available to homeowners today.
 steps:
-  - title: Choose how to connect
-    body: "There are two routes. Either share the plant from Deye Cloud (plant, Settings, Sharing) with the PVBiz account shown in the app and enter your Station ID, or add your own Deye developer app details: App ID, App Secret, your account email and password, and a Company ID only if you have one (leave it blank for a personal account). The app's connect screen shows where to find the app details."
-  - title: Add it in PVBiz
-    body: Sign in to PVBiz, choose Deye and claim the plant. A shared plant is approved by a PVBiz administrator; if your own login already lists the plant, it is added at once. Credentials you type are stored encrypted and never shown again.
+  - title: Choose Deye Cloud in PVBiz
+    body: 'Sign in to PVBiz and choose "Connect your system". PVBiz asks which app you check your solar on. Pick Deye Cloud. PVBiz then shows the steps below, with the address to copy.'
+  - title: Share the plant in Deye Cloud
+    body: Open Deye Cloud and tap your plant. Tap ··· then Manage Access, then +Add. Type admin@pvbiz.co.za and tap Search. Choose Only view, then tap OK. You stay the owner, and PVBiz can only view.
+  - title: Give PVBiz your inverter serial number
+    body: 'Back in PVBiz, type your inverter serial number and press "I''ve shared it". To find the number in Deye Cloud, open your plant, then Device, then your inverter. The number is at the top. If you are at the inverter, you can choose "Read it from a photo" instead. PVBiz reads the number from the photo once and does not keep the photo. PVBiz looks for your system, which usually takes under a minute. If you cannot find the number, choose "I can''t find it". PVBiz then looks for the system you have just shared, checks that it is yours and emails you, usually within a few hours.'
   - title: Check the first figures and set your rules
     body: Once the first sync completes the plant shows its readings. The default rules cover grid loss, low battery and inverter faults, and you can add your own thresholds.
 dataRead:
@@ -33,23 +35,27 @@ alerts:
   - Thresholds on the metrics Deye reports, including temperatures, generator power and essential load
 limits:
   - PVBiz is read-only on Deye.
-  - Share the plant from Deye Cloud with the PVBiz account shown in the app, or add your own Deye developer app credentials.
+  - Homeowners connect by sharing the plant from Deye Cloud with Only view. Installers add a Deye Cloud login with developer keys.
   - Available to homeowners today.
 faq:
-  - q: Should I share my Deye plant or add my own credentials?
-    a: Sharing means PVBiz never holds your password and needs only your Station ID plus a PVBiz administrator's approval. Your own developer app details add the plant straight away if your login already lists it. Both are read-only.
+  - q: How do I share my Deye plant with PVBiz?
+    a: 'Open Deye Cloud and tap your plant. Tap ··· then Manage Access, tap +Add, type admin@pvbiz.co.za and tap Search, then choose Only view and tap OK. Then type your inverter serial number in PVBiz and press "I''ve shared it". PVBiz never holds your Deye password.'
+  - q: Where do I find my Deye serial number?
+    a: In Deye Cloud, open your plant, then Device, then your inverter. The number is at the top.
+  - q: What happens to the photo of my inverter label?
+    a: PVBiz reads the serial number from the photo once and does not keep the photo. You see the number and check it before PVBiz looks for your system.
   - q: Does PVBiz show per-string solar data for Deye?
     a: Yes. PVBiz reads voltage, current and power for each MPPT string on every Deye inverter, and grid and load readings for each phase on three-phase models.
   - q: Can PVBiz change my Deye inverter settings?
     a: No. Only Sunsynk supports inverter control. Deye is monitored and alerted on only.
-updated: 2026-11-12
+updated: 2026-12-26
 ---
 
-Deye plants are read through Deye Cloud, the same service behind the Deye app. PVBiz offers two ways in, and which suits you depends on how much you want to hand over. Sharing the plant with the PVBiz account shown in the app means PVBiz holds none of your credentials. Adding your own developer app credentials, which are an App ID and App Secret plus your account email and password, lets a plant be added immediately if your login already lists it. Either way the connection is read-only.
+Deye plants are read through Deye Cloud, the same service behind the Deye app. Homeowners connect by sharing. You share the plant with PVBiz from Deye Cloud with Only view, so PVBiz holds none of your credentials. Installers add their Deye Cloud login with the App ID and App Secret of an application they create in the Deye Cloud developer portal, and every business on the login is included. Either way the connection is read-only.
 
 ## Connecting Deye
 
-To share, open the plant in Deye Cloud, choose Settings, then Sharing, and share it with the PVBiz account shown in the app. Then enter your Station ID. A PVBiz administrator approves a shared plant. To use your own app details instead, enter the App ID, App Secret, your account email and password, and a Company ID only if you have one. Leave it blank for a personal account. Credentials you type are stored encrypted and never shown again. Once the first sync completes the plant shows its readings, and the default rules cover grid loss, low battery and inverter faults.
+In PVBiz, choose "Connect your system" and pick Deye Cloud. Then open Deye Cloud and tap your plant, tap ··· then Manage Access, tap +Add, type admin@pvbiz.co.za and tap Search, then choose Only view and tap OK. Back in PVBiz, type your inverter serial number and press "I've shared it". PVBiz looks for your system, which usually takes under a minute. If you cannot find the number, choose "I can't find it". PVBiz then looks for the system you have just shared, checks that it is yours and emails you, usually within a few hours. If your installer holds the plant, choose "My installer looks after it" and send them the link, which shows them the same steps. Once the first sync completes the plant shows its readings, and the default rules cover grid loss, low battery and inverter faults.
 
 ## What PVBiz reads
 
@@ -66,3 +72,7 @@ PVBiz reads every Deye inverter's MPPT strings separately, so a string that is s
 ## History
 
 Daily, monthly and yearly energy for solar, load, import, export, charge and discharge is refreshed hourly. PVBiz is read-only on Deye, and Sunsynk is the only supported brand where it can change inverter settings.
+
+## If your customer sent you a link
+
+Some plants sit on the installer's Deye Cloud account, so only the installer can share them. The homeowner then sends you a link from PVBiz. It opens a page that shows their first name and the steps, and you need no PVBiz account. Open Deye Cloud and tap the plant. Tap ··· then Manage Access, tap +Add, type admin@pvbiz.co.za and tap Search, then choose Only view and tap OK. You can add the inverter serial number so PVBiz finds the right system sooner. Then press "I've shared it". PVBiz sees that one plant and nothing else on your account, you never give PVBiz a password, and you can remove the share at any time. The link works once, within 14 days, and your customer gets an email when the system is connected.

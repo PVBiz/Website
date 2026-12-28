@@ -47,7 +47,7 @@ choosePvbiz:
   - You want a 7-day forecast and month-on-month analysis without setting anything up.
 faq:
   - q: Does PVBiz replace Solar Assistant?
-    a: No. PVBiz reads a Solar Assistant site that you share with the PVBiz account. Solar Assistant keeps running locally, and PVBiz adds cloud alerts, history and other brands on top.
+    a: No. You invite admin@pvbiz.co.za to your Solar Assistant site as a Viewer, and PVBiz reads the site. Solar Assistant keeps running locally, and PVBiz adds cloud alerts, history and other brands on top.
   - q: What happens in PVBiz if my Solar Assistant device goes offline?
     a: PVBiz cannot read the site while the device is offline. It marks the plant offline after 15 minutes and can alert you, and the history it already collected stays available.
   - q: Can PVBiz change settings through Solar Assistant?
@@ -80,7 +80,7 @@ checked: 2026-11-12
 
 Solar Assistant runs on a small computer next to your inverter, connected by a cable. It reads the inverter and battery directly, shows live figures every few seconds, keeps working when the internet is down, and stores its data on the device. You pay once.
 
-PVBiz is a cloud app. When you share a Solar Assistant site with the PVBiz account and add it by its address, PVBiz reads solar, battery, load and grid figures from it about every five minutes, works out daily totals from one-minute power data, and keeps the history in the cloud.
+PVBiz is a cloud app. You invite admin@pvbiz.co.za to your Solar Assistant site as a Viewer and tell PVBiz you have shared it. PVBiz then reads solar, battery, load and grid figures from it about every five minutes, works out daily totals from one-minute power data, and keeps the history in the cloud.
 
 So the two are not rivals. Solar Assistant is the local eyes on the inverter; PVBiz is where the alerts, the long-term history and your other plants come together.
 

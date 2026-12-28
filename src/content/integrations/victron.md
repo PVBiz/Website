@@ -9,7 +9,7 @@ description: Victron VRM monitoring with PVBiz. Paste a VRM access token for liv
 connectionMethod: Create a VRM access token and paste it into PVBiz, then choose which sites to monitor. Monitoring only.
 steps:
   - title: Create a VRM access token
-    body: In the VRM portal open Preferences, then Integrations, then Access tokens, and create a token. VRM issues every token with full access, so treat it like a password. PVBiz only reads with it.
+    body: In the VRM portal open Preferences, then Integrations, then Access tokens, and create a token. Copy it straight away, because VRM shows it only once. VRM issues every token with full access, so treat it like a password. PVBiz only reads with it.
   - title: Add the token in PVBiz and choose sites
     body: Sign in to PVBiz, choose Victron VRM and paste the token, which is stored encrypted and never shown again. Each VRM installation appears as a plant and you pick which sites to monitor. Sites you do not select are never synced.
   - title: Set the site time zone in VRM
@@ -38,10 +38,10 @@ limits:
   - Set each site's time zone in VRM so daily totals are cut on local days.
 faq:
   - q: Where do I find the VRM access token?
-    a: In the VRM portal, open Preferences, then Integrations, then Access tokens, and create a token. Paste it into PVBiz. VRM issues every token with full access, so keep it private.
+    a: In the VRM portal, open Preferences, then Integrations, then Access tokens, and create a token. Copy it straight away, because VRM shows it only once, and paste it into PVBiz. VRM issues every token with full access, so keep it private.
   - q: Do I need to install anything for Victron?
     a: No. There is no share step and nothing is installed. You create an access token in VRM, paste it into PVBiz and choose which sites to monitor.
-updated: 2026-11-21
+updated: 2026-12-26
 ---
 
 Victron Energy sites reach PVBiz through the VRM portal. There is no share step: you create an access token in VRM and paste it into PVBiz, and PVBiz uses it to read your sites. Each VRM installation appears as a plant, and you choose which sites to monitor. Nothing is installed and nothing at the site changes. PVBiz is monitoring only on Victron VRM.
@@ -64,4 +64,4 @@ The standard alerts run on Victron: grid loss, low battery, a plant going offlin
 
 ## Before you connect
 
-Create a VRM access token under Preferences, then Integrations, then Access tokens. VRM issues every token with full access, so treat it like a password. PVBiz only reads with it, and it is stored encrypted and never shown again. Sites you do not select are never synced. Set each site's time zone in VRM so daily totals are cut on local days. PVBiz is read-only on Victron VRM, and Sunsynk is the only brand where it can change settings.
+Create a VRM access token under Preferences, then Integrations, then Access tokens, and copy it straight away, because VRM shows it only once. VRM issues every token with full access, so treat it like a password. PVBiz only reads with it, and it is stored encrypted and never shown again. Sites you do not select are never synced. Set each site's time zone in VRM so daily totals are cut on local days. PVBiz is read-only on Victron VRM, and Sunsynk is the only brand where it can change settings.

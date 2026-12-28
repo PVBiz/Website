@@ -1,19 +1,18 @@
 ---
-installerOnly: true
 name: GoodWe
 logo: /img/brands/goodwe.svg
 logoWidth: 120
 logoHeight: 36
-answer: 'PVBiz reads solar generation, grid and inverter figures from your GoodWe SEMS account about every five minutes, refreshes solar totals hourly and pulls in SEMS alarms, read-only, on the PVBiz Installer Platform.'
-description: GoodWe monitoring on the PVBiz Installer Platform. Connect a SEMS login for PV generation, grid and inverter data, SEMS alarms and history. Read-only.
-connectionMethod: Add a GoodWe SEMS account email and password under Integrations on the PVBiz Installer Platform. Available on the PVBiz Installer Platform.
+answer: 'PVBiz reads solar generation, grid and inverter figures from your GoodWe SEMS account about every five minutes, refreshes solar totals hourly and pulls in SEMS alarms, read-only.'
+description: GoodWe monitoring with PVBiz. Sign in with your SEMS+ login for solar generation, grid and inverter data, SEMS alarms and history. Read-only.
+connectionMethod: Sign in with the email and password you use in the SEMS+ app. Available to homeowners today, and on the PVBiz Installer Platform.
 steps:
-  - title: Have your SEMS login ready
-    body: Use the email and password of the GoodWe SEMS or SemsPlus account that can see the plants you want to monitor. Regional servers are handled automatically.
-  - title: Add it on the Installer Platform
-    body: In the PVBiz Installer Platform choose Integrations, add GoodWe and enter the email and password. They are stored encrypted and never shown again. Choose which plants to sync.
+  - title: Choose SEMS+ in PVBiz
+    body: 'Sign in to PVBiz and choose "Connect your system". PVBiz asks which app you check your solar on. Pick SEMS+.'
+  - title: Sign in with your SEMS+ login
+    body: Type the same email and password you use in the SEMS+ app. GoodWe can keep a separate account for each country, so use the password that works in the SEMS+ app today. PVBiz stores the password encrypted and uses it to read your system's data. Remove it on the Connections page and PVBiz deletes it.
   - title: Let the first sync run
-    body: PVBiz discovers your plants and inverters and backfills solar totals from the plant start year. Then switch on alerts for the fleet.
+    body: PVBiz finds your system and adds it, then backfills solar totals from the plant start year. Then switch on your alerts.
 dataRead:
   - metric: Solar generation
     detail: PV power from MPPT inputs 1 to 4, with voltage, current and power for each.
@@ -32,28 +31,28 @@ alerts:
   - GoodWe SEMS alarms raised as PVBiz events
   - Thresholds on the solar, grid and temperature metrics PVBiz reads
 limits:
-  - Use the email and password of a GoodWe SEMS or SemsPlus account that can see your plants.
+  - Sign in with the email and password of your SEMS+ app. Installers use the SEMS+ login that holds their customers' plants.
   - PVBiz is read-only on GoodWe.
-  - Available on the PVBiz Installer Platform.
+  - Available to homeowners, and on the PVBiz Installer Platform.
 faq:
-  - q: Where is GoodWe available?
-    a: GoodWe is available on the PVBiz Installer Platform. Installers can book a demo from the installers page.
+  - q: How do I connect GoodWe to PVBiz?
+    a: 'In PVBiz, choose "Connect your system", pick SEMS+ and sign in with the email and password you use in the SEMS+ app. Installers add their SEMS+ login on the PVBiz Installer Platform.'
   - q: What does PVBiz read from GoodWe?
     a: Solar generation, inverter and grid readings, and SEMS alarms, read-only.
   - q: Does PVBiz show GoodWe SEMS alarms?
     a: Yes. SEMS alarms from the last 72 hours are brought in as events, and they close when GoodWe reports recovery.
-updated: 2026-11-11
+updated: 2026-12-26
 ---
 
-GoodWe monitoring on PVBiz covers solar generation, the inverter, the grid connection and GoodWe's own alarms. It is available on the PVBiz Installer Platform, where installers and O&M teams watch fleets that include GoodWe next to other brands. Access is read-only, so PVBiz never changes anything on your inverters.
+GoodWe monitoring on PVBiz covers solar generation, the inverter, the grid connection and GoodWe's own alarms. Homeowners sign in with their SEMS+ login, and installers and O&M teams watch fleets that include GoodWe next to other brands on the PVBiz Installer Platform. Access is read-only, so PVBiz never changes anything on your inverters.
 
 ## Connecting
 
-You add the email and password of a GoodWe SEMS or SemsPlus account under Integrations. The account needs to be able to see the plants you want to monitor. PVBiz stores the password encrypted and never shows it again. It signs in against the right regional server, and lists the plants the account can see so you choose which to sync.
+In PVBiz, choose "Connect your system" and pick SEMS+. Type the same email and password you use in the SEMS+ app. GoodWe can keep a separate account for each country, so use the password that works in the SEMS+ app today. PVBiz stores the password encrypted and never shows it again. It signs in against the right regional server and finds your system. Installers add the SEMS+ login that holds their customers' plants under Integrations on the PVBiz Installer Platform, and choose which plants to sync.
 
 ## Getting started in three steps
 
-First, have your SEMS login ready. Use the email and password of the GoodWe SEMS or SemsPlus account that can see the plants you want to monitor. Regional servers are handled automatically. Second, in the PVBiz Installer Platform choose Integrations, add GoodWe and enter the email and password. They are stored encrypted and never shown again, and you choose which plants to sync. Third, let the first sync run. PVBiz discovers your plants and inverters and backfills solar totals from the plant start year. Then switch on alerts for the fleet.
+First, choose "Connect your system" in PVBiz and pick SEMS+. Second, sign in with the same email and password you use in the SEMS+ app. Regional servers are handled automatically, and the password is stored encrypted and never shown again. Third, let the first sync run. PVBiz finds your system and its inverters and backfills solar totals from the plant start year. Then switch on your alerts.
 
 ## What PVBiz reads
 
@@ -65,8 +64,8 @@ SEMS alarms from the last 72 hours are imported as events, with severity taken f
 
 ## Alerts
 
-On top of the SEMS alarms, PVBiz rules give you inverter offline, plant offline and communication failure alerts when no data arrives. You can also set thresholds on the solar, grid and temperature metrics listed above, and switch the alerts on for the whole fleet once the first sync has finished.
+On top of the SEMS alarms, PVBiz rules give you inverter offline, plant offline and communication failure alerts when no data arrives. You can also set thresholds on the solar, grid and temperature metrics listed above, and switch the alerts on once the first sync has finished.
 
 ## Before you connect
 
-Have the SEMS or SemsPlus email and password ready, and make sure the account can see the plants you want to monitor. PVBiz is read-only on GoodWe. Sunsynk is the only brand where PVBiz can change inverter settings. GoodWe is available on the PVBiz Installer Platform, and installers can book a demo from the installers page.
+Have your SEMS+ email and password ready. This is your GoodWe login, not your PVBiz one. PVBiz is read-only on GoodWe. Sunsynk is the only brand where PVBiz can change inverter settings. Installers can book a demo of the PVBiz Installer Platform from the installers page.

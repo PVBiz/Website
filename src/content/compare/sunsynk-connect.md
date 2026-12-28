@@ -48,10 +48,10 @@ choosePvbiz:
   - You want alerts on Telegram or WhatsApp, not only push.
   - You have, or install, more than one inverter brand and want them in one app.
   - You want a 7-day solar forecast and analysis of how this month compares with the last.
-  - You keep Sunsynk Connect as it is. PVBiz only needs the plant shared with it.
+  - You keep Sunsynk Connect as it is. PVBiz reads your plant with your Sunsynk Connect login.
 faq:
   - q: Do I have to stop using Sunsynk Connect to use PVBiz?
-    a: No. PVBiz reads your plant from the Sunsynk cloud, so you share the plant with PVBiz in Sunsynk Connect and keep using both. Nothing on the inverter changes.
+    a: No. PVBiz reads your plant from the Sunsynk cloud. In PVBiz you sign in with the email and password you use in the Sunsynk Connect app, and you keep using both. Nothing on the inverter changes.
   - q: Is Sunsynk Connect free?
     a: Yes. The Sunsynk Connect App Store listing shows the app as free with no in-app purchases, as checked on 12 November 2026. PVBiz costs R55 a month or R549 a year for up to two plants, after a 7-day free trial.
   - q: Can Sunsynk Connect alert me when my battery is low?
@@ -74,7 +74,7 @@ checked: 2026-11-12
 
 Sunsynk inverters report through a data logger to the Sunsynk cloud. Sunsynk Connect is the app Sunsynk builds on top of that cloud, and it is where you change settings, view your plant and share it with your installer.
 
-PVBiz reads from the same cloud. You share the plant with PVBiz, or add your own Sunsynk login, and PVBiz starts pulling your power flow, battery, grid and inverter figures about every five minutes. Nothing is installed and nothing on the inverter changes unless you give PVBiz Manager permission and then ask it to change a setting.
+PVBiz reads from the same cloud. You sign in with the email and password you use in the Sunsynk Connect app, or your installer shares the plant with PVBiz, and PVBiz starts pulling your power flow, battery, grid and inverter figures about every five minutes. Nothing is installed and nothing on the inverter changes unless you ask PVBiz to change a setting.
 
 So this is rarely an either-or choice. Sunsynk Connect stays the maker's app. PVBiz adds what it does not cover.
 

@@ -6,12 +6,12 @@ logoWidth: 266
 logoHeight: 60
 answer: 'PVBiz reads inverter, battery and grid-meter figures from FusionSolar about every five minutes, refreshes energy totals hourly and pulls in FusionSolar alarms, read-only, on the PVBiz Installer Platform.'
 description: 'Huawei FusionSolar monitoring on the PVBiz Installer Platform: live inverter, battery and meter data, vendor alarms, history and fleet reports.'
-connectionMethod: Add a FusionSolar account username and password under Integrations on the PVBiz Installer Platform. Available on the PVBiz Installer Platform.
+connectionMethod: Add a FusionSolar Northbound API username and password under Integrations on the PVBiz Installer Platform. Available on the PVBiz Installer Platform.
 steps:
-  - title: Prepare a FusionSolar account
-    body: Use a FusionSolar account that can see the plants you want to monitor. A large fleet can be spread across several FusionSolar accounts. The app's connect screen shows what is needed.
+  - title: Get a Northbound API account
+    body: PVBiz signs in with a Northbound API account for FusionSolar, not your FusionSolar portal login. Your company administrator creates it in the FusionSolar web portal under System, Company Management, Northbound Management, with Basic API on and your plants assigned. Huawei allows one sign-in at a time, so give PVBiz an account of its own. A large fleet can be spread across several accounts.
   - title: Add it on the Installer Platform
-    body: In the PVBiz Installer Platform choose Integrations, add Huawei FusionSolar and enter the username and password. They are stored encrypted and never shown again. PVBiz lists the plants the account can reach so you pick which to sync.
+    body: In the PVBiz Installer Platform choose Integrations, add Huawei FusionSolar and enter the Northbound API username and password. They are stored encrypted and never shown again. PVBiz lists the plants the account can reach so you pick which to sync.
   - title: Let the first sync run
     body: PVBiz discovers the plants and inverters, then backfills daily and monthly totals back to the earliest plant creation date. Switch on rules and alerts for the fleet.
 dataRead:
@@ -34,8 +34,8 @@ alerts:
   - FusionSolar alarms raised as PVBiz events with their severity
   - Thresholds on the inverter, battery and grid metrics PVBiz reads
 limits:
-  - Use a FusionSolar account that can see the plants you want to monitor.
-  - A large fleet can be spread across several FusionSolar accounts.
+  - PVBiz signs in with a Northbound API account that has Basic API on and your plants assigned.
+  - A large fleet can be spread across several Northbound API accounts.
   - PVBiz is read-only on FusionSolar.
   - Available on the PVBiz Installer Platform.
 faq:
@@ -43,18 +43,18 @@ faq:
     a: FusionSolar is available on the PVBiz Installer Platform. Installers can book a demo from the installers page.
   - q: Are FusionSolar alarms shown in PVBiz?
     a: Yes. Active alarms are brought in as events with severity, and they close automatically once FusionSolar clears them.
-updated: 2026-11-11
+updated: 2026-12-26
 ---
 
-Huawei FusionSolar is available on the PVBiz Installer Platform, which is where installers and O&M teams monitor fleets across brands. Access is read-only, and a large fleet can be spread across several FusionSolar accounts.
+Huawei FusionSolar is available on the PVBiz Installer Platform, which is where installers and O&M teams monitor fleets across brands. Access is read-only, and a large fleet can be spread across several Northbound API accounts.
 
 ## Connecting
 
-You add a FusionSolar account username and password under Integrations. Use an account that can see the plants you want to monitor. PVBiz stores the details encrypted and never shows them again. It lists every plant that account can reach, and lets you choose which to sync. Read-only access is all that is used, and nothing is written back to your inverters. The connect screen in the Installer Platform shows what is needed. If you run a large fleet, you can add more than one FusionSolar account and spread the plants across them.
+You add a Northbound API username and password under Integrations. This is not your FusionSolar portal login. Your company administrator creates the account in the FusionSolar web portal under System, Company Management, Northbound Management, with Basic API on and your plants assigned. PVBiz stores the details encrypted and never shows them again. It lists every plant that account can reach, and lets you choose which to sync. Read-only access is all that is used, and nothing is written back to your inverters. Huawei allows one sign-in at a time on a Northbound API account, so give PVBiz an account of its own. If you run a large fleet, you can add more than one account and spread the plants across them.
 
 ## Getting started in three steps
 
-First, prepare a FusionSolar account. Use an account that can see the plants you want to monitor. Second, add it on the Installer Platform. Choose Integrations, add Huawei FusionSolar and enter the username and password. They are stored encrypted and never shown again, and PVBiz lists the plants the account can reach so you pick which to sync. Third, let the first sync run. PVBiz discovers the plants and inverters, then backfills daily and monthly totals back to the earliest plant creation date. Switch on rules and alerts for the fleet.
+First, get a Northbound API account with Basic API on and your plants assigned. Second, add it on the Installer Platform. Choose Integrations, add Huawei FusionSolar and enter the Northbound API username and password. They are stored encrypted and never shown again, and PVBiz lists the plants the account can reach so you pick which to sync. Third, let the first sync run. PVBiz discovers the plants and inverters, then backfills daily and monthly totals back to the earliest plant creation date. Switch on rules and alerts for the fleet.
 
 ## What PVBiz reads
 
@@ -70,4 +70,4 @@ FusionSolar's own alarms are brought in as events. Each is matched to its invert
 
 ## Before you connect
 
-Have a FusionSolar username and password ready for an account that can see your plants. PVBiz is read-only on FusionSolar, and there is no control. Sunsynk is the only brand where PVBiz can change settings. Huawei FusionSolar is available on the PVBiz Installer Platform.
+Have a Northbound API username and password ready, with your plants assigned to the account. PVBiz is read-only on FusionSolar, and there is no control. Sunsynk is the only brand where PVBiz can change settings. Huawei FusionSolar is available on the PVBiz Installer Platform.

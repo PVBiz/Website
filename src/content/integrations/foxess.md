@@ -4,15 +4,15 @@ logo: /img/brands/foxess.png
 logoWidth: 570
 logoHeight: 320
 answer: "PVBiz reads your plant's solar strings, battery, load and grid figures from FoxESS Cloud about every five minutes, refreshes energy totals hourly and keeps 15-minute history, read-only."
-description: FoxESS monitoring with PVBiz. Share your plant with admin@pvbiz.co.za or add your own API key for live flow, battery and grid alerts and history.
-connectionMethod: Share the plant from FoxESS Cloud with admin@pvbiz.co.za and enter its Plant ID, or add your own FoxESS API key. Available to homeowners today.
+description: FoxESS monitoring with PVBiz. Paste an API key from FoxESS Cloud for live flow, battery and grid alerts and 15-minute history. Read-only.
+connectionMethod: Paste an API key from the FoxESS Cloud website. PVBiz reads your system with it and never needs your password. Available to homeowners today.
 steps:
-  - title: Share the plant on FoxESS Cloud
-    body: In FoxESS Cloud open the plant and share it with admin@pvbiz.co.za. This is read access only. If you would rather not share, add your own API key instead; the app's connect screen shows where to find it.
-  - title: Enter the Plant ID in PVBiz
-    body: Sign in to PVBiz, choose FoxESS and enter the plant's ID, shown on the plant's detail page. A PVBiz administrator approves the claim.
-  - title: Let history load and set your rules
-    body: PVBiz backfills totals from the year the plant was created and 15-minute history from creation. Then switch on the default rules and add your own.
+  - title: Choose FoxESS Cloud in PVBiz
+    body: 'Sign in to PVBiz and choose "Connect your system". PVBiz asks which app you check your solar on. Pick FoxESS Cloud.'
+  - title: Make an API key on FoxESS Cloud
+    body: Sign in to the FoxESS Cloud website in a browser. Open your profile, then API Management. Make an API key and copy it straight away, because FoxESS shows it only once.
+  - title: Paste it in PVBiz
+    body: Come back to PVBiz and paste the key. PVBiz stores the key encrypted and uses it to read your system's data. Remove it on the Connections page and PVBiz deletes it. PVBiz finds your system and adds it, then backfills totals from the year the plant was created and 15-minute history from creation.
 dataRead:
   - metric: Live power flow
     detail: Solar power, load power, grid net power (import minus export), grid frequency and phase voltage, current and power.
@@ -32,24 +32,24 @@ alerts:
   - Logger offline and communication failure
   - Thresholds on battery, grid and solar metrics you choose
 limits:
-  - Share the plant from FoxESS Cloud with admin@pvbiz.co.za and enter its Plant ID, or add your own FoxESS API key.
+  - FoxESS connects with an API key from the FoxESS Cloud website, not your password.
   - PVBiz is read-only on FoxESS.
   - Available to homeowners today.
 faq:
-  - q: Which address do I share my FoxESS plant with?
-    a: admin@pvbiz.co.za. Share the plant from FoxESS Cloud and then enter the plant's ID in PVBiz.
-  - q: Where do I find the Plant ID?
-    a: On the plant's detail page. Enter it in PVBiz after sharing the plant.
-  - q: Can I use my own FoxESS API key instead of sharing?
-    a: Yes. A homeowner can add their own API key, stored encrypted. The connect screen in the app shows where to find the key.
-updated: 2026-11-11
+  - q: What do I need to connect FoxESS?
+    a: An API key from your FoxESS Cloud account. PVBiz reads your system with it and never needs your password.
+  - q: Where do I find the FoxESS API key?
+    a: Sign in to the FoxESS Cloud website in a browser, open your profile, then API Management, and make a key. Copy it straight away, because FoxESS shows it only once.
+  - q: What does PVBiz do with my FoxESS API key?
+    a: PVBiz stores the key encrypted and uses it to read your system's data. Remove it on the Connections page and PVBiz deletes it.
+updated: 2026-12-26
 ---
 
-FoxESS offers two clean ways to connect. The first is to share the plant from FoxESS Cloud with admin@pvbiz.co.za. This is the only share address PVBiz publishes, it carries read access only, and PVBiz never sees your password. The second is to add your own FoxESS API key, which PVBiz stores encrypted. Both are read-only.
+FoxESS connects with an API key. You make the key on the FoxESS Cloud website and paste it in PVBiz, so PVBiz never sees your password. PVBiz stores the key encrypted and uses it to read your system's data, and the connection is read-only.
 
-## Entering the Plant ID
+## Getting your API key
 
-After sharing, sign in to PVBiz, choose FoxESS and enter the plant's ID. You copy it from the plant's detail page. A PVBiz administrator approves the claim. If you would rather not share, add your own API key instead. The connect screen in the app shows where to find it.
+In PVBiz, choose "Connect your system" and pick FoxESS Cloud. Then sign in to the FoxESS Cloud website in a browser, open your profile, then API Management, and make an API key. Copy it straight away, because FoxESS shows it only once. Come back to PVBiz and paste it. PVBiz finds your system and adds it.
 
 ## What PVBiz reads
 
@@ -73,4 +73,4 @@ PVBiz raises grid disconnected and restored, battery state of charge below a lev
 
 ## Before you connect
 
-Either share the plant with admin@pvbiz.co.za and have its Plant ID to hand, or have your own API key ready. PVBiz is read-only on FoxESS, and Sunsynk is the only brand where it can change inverter settings.
+Have your FoxESS Cloud login to hand, so you can make an API key on the FoxESS Cloud website. PVBiz is read-only on FoxESS, and Sunsynk is the only brand where it can change inverter settings.

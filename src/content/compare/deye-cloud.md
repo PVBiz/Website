@@ -47,7 +47,7 @@ choosePvbiz:
   - You install a mixed fleet and want tariff savings and branded client reports across all of it.
 faq:
   - q: Do I have to stop using Deye Cloud to use PVBiz?
-    a: No. You share the plant with the PVBiz account from Deye Cloud, or add your own Deye developer app credentials, and keep using Deye Cloud for settings. PVBiz only reads the data.
+    a: No. You share the plant with admin@pvbiz.co.za in Deye Cloud, with Only view, and keep using Deye Cloud for settings. PVBiz only reads the data.
   - q: Can PVBiz change my Deye inverter settings?
     a: No. PVBiz is read-only on Deye. Use Deye Cloud for settings. Inverter control in PVBiz is available on Sunsynk only.
   - q: Is Deye Cloud the same as Solarman?
@@ -72,7 +72,7 @@ checked: 2026-11-12
 
 Deye Cloud is where a Deye system is set up and controlled. Its manual covers per-inverter settings, batch commands across many plants, a control log and Deye Copilot, which plans battery charging and discharging around a tariff.
 
-PVBiz reads the plant, read-only, from Deye Cloud about every five minutes: solar, load, battery and grid, with energy totals refreshed hourly. You share the plant with the PVBiz account, or add your own Deye developer app credentials, and keep using Deye Cloud exactly as before.
+PVBiz reads the plant, read-only, from Deye Cloud about every five minutes: solar, load, battery and grid, with energy totals refreshed hourly. You share the plant with admin@pvbiz.co.za in Deye Cloud, with Only view, and keep using Deye Cloud exactly as before. Installers add a Deye Cloud login with developer keys.
 
 ## Where PVBiz adds something
 

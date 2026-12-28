@@ -50,7 +50,7 @@ choosePvbiz:
   - You install or maintain a mixed fleet and want one dashboard, tariff savings and client reports across all of it.
 faq:
   - q: Do I have to stop using Solarman Smart to use PVBiz?
-    a: No. You share the plant with the PVBiz account from Solarman's Sharing menu and keep using Solarman as before. PVBiz only reads the data.
+    a: No. You share the plant with the business PVBiz in SOLARMAN and keep using Solarman as before. PVBiz only reads the data.
   - q: Can PVBiz change settings on my Solarman-connected inverter?
     a: No. PVBiz is read-only on Solarman. Inverter control in PVBiz is available on Sunsynk only.
   - q: Does PVBiz use Solarman's own alarms?
@@ -85,7 +85,7 @@ checked: 2026-11-12
 
 Many inverters, including a large share of Deye and other hybrid inverters in South Africa, report through a Solarman data logger. The logger uploads to the Solarman cloud, and the Solarman Smart or Solarman Business app shows the result.
 
-PVBiz reads from that same cloud. You share the plant with the PVBiz account from the Sharing menu in Solarman, and PVBiz pulls solar, load, battery and grid figures about every five minutes. Installers can add a Solarman login instead and choose which plants to sync. Nothing on the logger or the inverter changes.
+PVBiz reads from that same cloud. You share the plant with the business PVBiz in SOLARMAN, and PVBiz pulls solar, load, battery and grid figures about every five minutes. Installers can add a Solarman login instead and choose which plants to sync. Nothing on the logger or the inverter changes.
 
 ## Where PVBiz adds something
 

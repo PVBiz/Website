@@ -43,7 +43,7 @@ PVBiz Pty Ltd, South Africa. Contact: info@pvbiz.co.za, +27 61 546 7165.
 
 ## How it connects
 
-Read-only access. You share your plant with PVBiz on your inverter's own cloud platform (for example, share a Sunsynk plant with admin@pvbiz.co.za, or authorise PVBiz as a business in Solarman/Deye). No hardware is installed.
+Read-only access. PVBiz reads from your inverter's own cloud platform, and how you connect depends on the brand. You sign in with the login of the app you check your solar on (Sunsynk, LuxPower, Sol-Ark, SolarEdge, GoodWe, Canadian Solar), share the plant with PVBiz in that app (Deye, Solis and Solar Assistant with admin@pvbiz.co.za; Solarman with the business PVBiz, not with a user or an email address), or paste an API token or key from the brand's app or website (Growatt, FoxESS). Installers connect ATESS, Huawei FusionSolar, Sungrow, SMA Sunny Portal, Victron VRM and AlphaESS on the PVBiz Installer Platform. Each integration page above has the exact steps. No hardware is installed.
 
 ## AI tools and API
 

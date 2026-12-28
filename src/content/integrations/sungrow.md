@@ -6,10 +6,12 @@ logoWidth: 120
 logoHeight: 36
 answer: 'PVBiz reads inverter solar, AC and meter figures from Sungrow iSolarCloud about every five minutes and refreshes solar totals hourly, read-only, on the PVBiz Installer Platform.'
 description: Sungrow monitoring on the PVBiz Installer Platform. Connect iSolarCloud for inverter, MPPT and meter data and history.
-connectionMethod: Add iSolarCloud OpenAPI credentials (region, App Key, Secret Key) and your iSolarCloud login under Integrations on the PVBiz Installer Platform. Available on the PVBiz Installer Platform.
+connectionMethod: Create an app on the iSolarCloud developer portal and wait for Sungrow to approve it, which can take a week or more. Then add its App Key and Secret Key, your iSolarCloud region and your iSolarCloud login under Integrations on the PVBiz Installer Platform. Available on the PVBiz Installer Platform.
 steps:
+  - title: Create an app on the iSolarCloud developer portal
+    body: Sign in to the iSolarCloud developer portal and create an app. Sungrow has to approve the app, which can take a week or more, so do this first.
   - title: Gather your iSolarCloud details
-    body: You need your iSolarCloud region (International, Europe, Australia or China), an App Key and Secret Key for the iSolarCloud OpenAPI, and your iSolarCloud user email or username and password. The app's connect screen shows where to find the key and secret.
+    body: You need your iSolarCloud region (International, Europe, Australia or China), the App Key and Secret Key of your app, and your iSolarCloud user email or username and password. Use the iSolarCloud login that holds your customers' plants.
   - title: Add it on the Installer Platform
     body: In the PVBiz Installer Platform choose Integrations, add Sungrow iSolarCloud and enter the five values. They are stored encrypted and never shown again. Choose which plants to sync.
   - title: Let the first sync run
@@ -35,17 +37,19 @@ limits:
   - Available on the PVBiz Installer Platform.
 faq:
   - q: What do I need to connect Sungrow iSolarCloud?
-    a: Your iSolarCloud region, an App Key and Secret Key, and your iSolarCloud user login. The app's connect screen shows where to find the key and secret.
+    a: Your iSolarCloud region, an App Key and Secret Key, and your iSolarCloud user login. The App Key and Secret Key belong to an app you create on the iSolarCloud developer portal. Sungrow has to approve the app, which can take a week or more.
+  - q: How long does it take to connect Sungrow?
+    a: It depends on Sungrow. You create an app on the iSolarCloud developer portal, and Sungrow has to approve it, which can take a week or more. Once you have the App Key and Secret Key, adding them in PVBiz takes a few minutes.
   - q: Where is Sungrow available?
     a: Sungrow is available on the PVBiz Installer Platform, where installers and O&M teams monitor mixed-brand fleets.
-updated: 2026-11-11
+updated: 2026-12-26
 ---
 
-Sungrow connects through the iSolarCloud OpenAPI, which means five values rather than a simple login: the region of your account (International, Europe, Australia or China), an App Key, a Secret Key, and your iSolarCloud user email or username and password. PVBiz stores all five encrypted and never shows them again. The app's connect screen shows where to find the key and secret. Sungrow is available on the PVBiz Installer Platform, which is where installers and O&M teams monitor mixed-brand fleets.
+Sungrow connects through the iSolarCloud OpenAPI, which means five values rather than a simple login: the region of your account (International, Europe, Australia or China), an App Key, a Secret Key, and your iSolarCloud user email or username and password. PVBiz stores all five encrypted and never shows them again. The App Key and Secret Key belong to an app you create on the iSolarCloud developer portal. Sungrow has to approve the app, which can take a week or more, so start there. Sungrow is available on the PVBiz Installer Platform, which is where installers and O&M teams monitor mixed-brand fleets.
 
 ## Connecting
 
-On the PVBiz Installer Platform choose Integrations, add Sungrow iSolarCloud and enter the five values. You then choose which plants to sync. PVBiz discovers the plants and devices and runs a first sync that backfills solar totals from each plant's install date. When the first sync has finished, you can switch on alerts for the whole fleet.
+First create an app on the iSolarCloud developer portal and wait for Sungrow to approve it, which can take a week or more. Then, on the PVBiz Installer Platform, choose Integrations, add Sungrow iSolarCloud and enter the five values. You then choose which plants to sync. PVBiz discovers the plants and devices and runs a first sync that backfills solar totals from each plant's install date. When the first sync has finished, you can switch on alerts for the whole fleet.
 
 ## What PVBiz reads
 
@@ -61,4 +65,4 @@ PVBiz's own rules give inverter offline, plant offline and communication failure
 
 ## Before you connect
 
-Have your iSolarCloud region, App Key, Secret Key and iSolarCloud login to hand before you start. The app's connect screen shows where to find the key and secret. PVBiz is read-only on Sungrow: it monitors, alerts and reports, and does not change inverter settings. Sunsynk is the only brand where PVBiz can change settings.
+Create your app on the iSolarCloud developer portal early. Sungrow has to approve the app, which can take a week or more. Then have your iSolarCloud region, App Key, Secret Key and iSolarCloud login to hand. PVBiz is read-only on Sungrow: it monitors, alerts and reports, and does not change inverter settings. Sunsynk is the only brand where PVBiz can change settings.

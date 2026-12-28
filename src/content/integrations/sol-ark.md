@@ -4,15 +4,15 @@ logo: /img/brands/solark.png
 logoWidth: 600
 logoHeight: 190
 answer: "PVBiz reads your plant's solar, battery, load and grid figures from Sol-Ark Cloud about every five minutes and refreshes energy totals hourly, monitoring only, with your Sol-Ark login."
-description: Sol-Ark monitoring with PVBiz. Connect your Sol-Ark Cloud login for live flow, per-string solar, battery and grid alerts and full history. Monitoring only.
-connectionMethod: Add your Sol-Ark Cloud username and password, then choose which plants to sync. Monitoring only. Available to homeowners today.
+description: Sol-Ark monitoring with PVBiz. Sign in with your MySolArk login for live flow, per-string solar, battery and grid alerts and full history. Monitoring only.
+connectionMethod: Sign in with the email and password you use in the MySolArk app. Monitoring only. Available to homeowners today.
 steps:
-  - title: Use your Sol-Ark Cloud login
-    body: PVBiz signs in with the username and password of your Sol-Ark Cloud (MySolArk) account. There is no share step on Sol-Ark; PVBiz uses the login itself.
-  - title: Add it in PVBiz and choose plants
-    body: Sign in to PVBiz, choose Sol-Ark and enter the login, which is stored encrypted and never shown again. PVBiz fetches your plants and you pick which to sync.
+  - title: Choose MySolArk in PVBiz
+    body: 'Sign in to PVBiz and choose "Connect your system". PVBiz asks which app you check your solar on. Pick MySolArk.'
+  - title: Sign in with your MySolArk login
+    body: Type the same email and password you use in the MySolArk app. PVBiz stores the password encrypted and uses it to read your system's data. Remove it on the Connections page and PVBiz deletes it.
   - title: Let history load and set your rules
-    body: PVBiz backfills energy totals from the month the plant was created, not earlier than 2020. Then switch on the default rules and add your own thresholds.
+    body: PVBiz finds your system and adds it. It then backfills energy totals from the month the plant was created, not earlier than 2020. Then switch on the default rules and add your own thresholds.
 dataRead:
   - metric: Live power flow
     detail: Solar power, today's and lifetime yield, load power (total, essential, non-essential, daily, frequency and per phase).
@@ -37,19 +37,19 @@ limits:
   - Monthly and yearly totals are Sol-Ark's own figures, used as reported rather than rebuilt from daily values, so they match the Sol-Ark app.
 faq:
   - q: Do I share my Sol-Ark plant with PVBiz?
-    a: No. Sol-Ark connects with your own Sol-Ark Cloud username and password, which PVBiz stores encrypted. You then choose which plants to sync.
+    a: No. Sol-Ark connects with the email and password you use in the MySolArk app, which PVBiz stores encrypted.
   - q: Can PVBiz control my Sol-Ark inverter?
     a: No. Sol-Ark is monitoring only in PVBiz. Sunsynk is the only brand where PVBiz can change inverter settings.
   - q: How far back does Sol-Ark history go?
     a: PVBiz backfills totals from the month the plant was created, with a floor of 2020.
-updated: 2026-11-11
+updated: 2026-12-26
 ---
 
-Sol-Ark is one of the fullest integrations PVBiz offers on the read side, and it is monitoring only. You add your Sol-Ark Cloud (MySolArk) username and password, PVBiz fetches your plants, and you choose which to sync. There is no share step on Sol-Ark. The login is stored encrypted and is write-only in the app, so it is never shown again.
+Sol-Ark is one of the fullest integrations PVBiz offers on the read side, and it is monitoring only. You sign in with the email and password you use in the MySolArk app, and PVBiz finds your system. The login is stored encrypted and is write-only in the app, so it is never shown again.
 
 ## Connect in three steps
 
-Use the username and password of your Sol-Ark Cloud account. Sign in to PVBiz, choose Sol-Ark and enter the login. PVBiz fetches your plants and you pick which to sync. PVBiz then backfills energy totals from the month the plant was created, with a floor of 2020. Once history has loaded, switch on the default rules and add your own thresholds.
+In PVBiz, choose "Connect your system" and pick MySolArk. Type the same email and password you use in the MySolArk app. PVBiz finds your system, adds it and backfills energy totals from the month the plant was created, with a floor of 2020. Once history has loaded, switch on the default rules and add your own thresholds.
 
 ## What PVBiz reads
 

@@ -3,16 +3,16 @@ name: LuxPower
 logo: /img/brands/luxpower.webp
 logoWidth: 1030
 logoHeight: 186
-answer: "PVBiz reads your main inverter's solar, battery, load and grid figures from the LuxPower portal about every five minutes and refreshes energy totals hourly, read-only, with your portal login."
-description: LuxPower monitoring with PVBiz. Connect with your LuxPower portal login for live flow, battery and grid alerts and full yearly history. Read-only.
-connectionMethod: Add your LuxPower portal username and password. An installer login or the homeowner's own login both work. Available to homeowners today.
+answer: "PVBiz reads your main inverter's solar, battery, load and grid figures from the LuxPower portal about every five minutes and refreshes energy totals hourly, read-only, with your LuxPower login."
+description: LuxPower monitoring with PVBiz. Sign in with your LuxPower View or LuxCloud login for live flow, battery and grid alerts and full yearly history.
+connectionMethod: Sign in with the username and password you use in the LuxPower View or LuxCloud app. An installer login or the homeowner's own login both work. Available to homeowners today.
 steps:
-  - title: Use your LuxPower portal login
-    body: PVBiz signs in with the username and password you use for the LuxPower portal. A homeowner's own login works, and so does an installer's, including for plants shared with a homeowner account.
-  - title: Add it in PVBiz
-    body: Sign in to PVBiz, choose LuxPower and enter the login. It is stored encrypted and never shown again.
-  - title: Pick your plants and set your rules
-    body: Choose the plants to sync. History is backfilled, and the default rules switch on, with your own thresholds on top.
+  - title: Choose LuxPower View in PVBiz
+    body: 'Sign in to PVBiz and choose "Connect your system". PVBiz asks which app you check your solar on. Pick LuxPower View.'
+  - title: Sign in with your LuxPower login
+    body: Type the same username and password you use in the LuxPower View or LuxCloud app. The username may not be your email. PVBiz stores the password encrypted and uses it to read your system's data. Remove it on the Connections page and PVBiz deletes it.
+  - title: See your first reading, then set your rules
+    body: PVBiz finds your system, adds it and shows its first reading, usually within a few minutes. If the login holds more systems than your plan covers, you choose which to add. History is backfilled, and the default rules switch on, with your own thresholds on top.
 dataRead:
   - metric: Live readings
     detail: For the master inverter, solar power, load (consumption and essential), and today's yield, usage, import, export, charge and discharge.
@@ -33,25 +33,25 @@ alerts:
   - Thresholds on battery, load, grid and solar power
 limits:
   - Only the master inverter of each plant is read.
-  - Use your LuxPower portal username and password. An installer login or the homeowner's own login both work.
+  - Sign in with the username and password of your LuxPower View or LuxCloud app. An installer login or the homeowner's own login both work.
   - PVBiz is read-only on LuxPower.
 faq:
   - q: Can I use my installer's LuxPower login?
     a: Yes. An installer's login or your own homeowner login both work, and plants shared with a homeowner account are read the same way.
   - q: How far back does LuxPower history go?
     a: PVBiz backfills totals for every year LuxPower reports, with no fixed limit, and it skips months it already has.
-updated: 2026-11-11
+updated: 2026-12-26
 ---
 
-LuxPower connects with a plain username and password for the LuxPower portal. Either the installer's login or the homeowner's own login works, and plants that have been shared with a homeowner account are read the same way. PVBiz stores the password encrypted and never shows it again. LuxPower is available to homeowners today.
+LuxPower connects with the username and password you use in the LuxPower View or LuxCloud app. The username may not be your email. Either the installer's login or the homeowner's own login works, and plants that have been shared with a homeowner account are read the same way. PVBiz stores the password encrypted and never shows it again. LuxPower is available to homeowners today.
 
 ## Connecting
 
-Sign in to PVBiz, choose LuxPower and enter the portal login. Then choose the plants to sync. History is backfilled, and the default rules switch on, with your own thresholds on top. Access is read-only, so PVBiz never changes anything on your inverter.
+In PVBiz, choose "Connect your system", pick LuxPower View and type your login. PVBiz finds your system and adds it. History is backfilled, and the default rules switch on, with your own thresholds on top. Access is read-only, so PVBiz never changes anything on your inverter.
 
 ## Getting started in three steps
 
-First, use your LuxPower portal login. PVBiz signs in with the username and password you use for the LuxPower portal. A homeowner's own login works, and so does an installer's, including for plants shared with a homeowner account. Second, add it in PVBiz. Sign in to PVBiz, choose LuxPower and enter the login. It is stored encrypted and never shown again. Third, pick your plants and set your rules. Choose the plants to sync. History is backfilled, and the default rules switch on, with your own thresholds on top.
+First, choose "Connect your system" in PVBiz and pick LuxPower View. Second, sign in with the username and password you use in the LuxPower View or LuxCloud app. A homeowner's own login works, and so does an installer's, including for plants shared with a homeowner account. The password is stored encrypted and never shown again. Third, see your first reading and set your rules. PVBiz finds your system and adds it, and if the login holds more systems than your plan covers, you choose which to add. History is backfilled, and the default rules switch on, with your own thresholds on top.
 
 ## What PVBiz reads
 

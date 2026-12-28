@@ -12,35 +12,34 @@ const published = await publishedBrandSlugs();
 // app's Integrations documentation. Brands not listed here connect with an own-portal login.
 const CONNECT: Record<string, string> = {
   sunsynk:
-    'Share the plant with admin@pvbiz.co.za on the Sunsynk cloud (view-only, or Manager permission to allow settings changes), or add your own Sunsynk username and password.',
-  deye: 'Share the plant from Deye Cloud (plant, Settings, Sharing) with the PVBiz account shown in the app and enter the Station ID, or add your own Deye developer app credentials.',
+    'The email and password you use in the Sunsynk Connect app. If your installer holds the plant, PVBiz makes a link they use to share it with admin@pvbiz.co.za (Visitor to only look, or Manager to allow settings changes).',
+  deye: 'Share the plant from Deye Cloud (plant, ···, Manage Access, +Add) with admin@pvbiz.co.za, then give PVBiz your inverter serial number. Installers add a Deye Cloud login with developer keys.',
   solarman:
-    'Share the plant from the Sharing menu in Solarman with the PVBiz account shown in the app. Installers can instead add a Solarman login, which can cover several businesses.',
+    'Share the plant with the business PVBiz in SOLARMAN Smart, then give PVBiz your inverter serial number. Installers can instead add a SOLARMAN Business login, which can cover several businesses.',
   solis:
-    'Share the plant on SolisCloud with the PVBiz account shown in the app and add it by its Station ID. Installers can instead add their own API Key ID and Key Secret.',
+    'Share the plant on SolisCloud with admin@pvbiz.co.za, then give PVBiz your inverter serial number. Installers can instead add their own API Key ID and Key Secret.',
   foxess:
-    'Share the plant on FoxESS Cloud with admin@pvbiz.co.za and enter its Plant ID, or add your own FoxESS API key.',
+    'An API key you make on the FoxESS Cloud website, under your profile, then API Management.',
   'solar-assistant':
-    'Share the Solar Assistant site with the PVBiz account shown in the app, then add each site by its address.',
-  growatt:
-    'A Growatt API token plus the region of your Growatt server (Global, United States, China or Australia).',
+    'Invite admin@pvbiz.co.za to the Solar Assistant site as a Viewer, then tell PVBiz you have shared it. There is nothing to type.',
+  growatt: 'The API token from your ShinePhone app (Me, your name, API Token).',
   luxpower:
-    'Your LuxPower portal username and password. An installer login or the homeowner’s own login both work.',
+    'The username and password you use in the LuxPower View or LuxCloud app. An installer login or the homeowner’s own login both work.',
   'sol-ark':
-    'Your Sol-Ark Cloud username and password. Monitoring only: realtime readings, history and energy totals.',
-  solaredge: 'The monitoring portal email and password used at monitoring.solaredge.com.',
+    'The email and password you use in the MySolArk app. Monitoring only: realtime readings, history and energy totals.',
+  solaredge: 'The email and password you use in the mySolarEdge app.',
   'huawei-fusionsolar':
-    'A FusionSolar username and password, added on the PVBiz Installer Platform. Available on the Installer Platform today.',
+    'A FusionSolar Northbound API username and password, added on the PVBiz Installer Platform. Available on the Installer Platform today.',
   goodwe:
-    'A GoodWe SEMS email and password, added on the PVBiz Installer Platform. Available on the Installer Platform today.',
+    'The email and password you use in the SEMS+ app. Installers add their SEMS+ login on the PVBiz Installer Platform.',
   sungrow:
-    'An iSolarCloud region, App Key, Secret Key and your iSolarCloud login, added on the PVBiz Installer Platform. Available on the Installer Platform today.',
+    'An iSolarCloud region, App Key, Secret Key and your iSolarCloud login, added on the PVBiz Installer Platform. The keys belong to an app you create on the iSolarCloud developer portal, and Sungrow has to approve it, which can take a week or more. Available on the Installer Platform today.',
   atess:
     'An ATESS cloud username and password, added on the PVBiz Installer Platform. Available on the Installer Platform today.',
   victron:
     'A VRM access token (Preferences, Integrations, Access tokens in the VRM portal). Monitoring only.',
   'canadian-solar':
-    'A Canadian Solar SmartEnergy Portal (EU) username and password, added on the PVBiz Installer Platform. Available on the Installer Platform today.',
+    'The username or email and password you use in the CSI SmartEnergy app. Installers add their CSI SmartEnergy login on the PVBiz Installer Platform.',
   sma: 'An SMA ID email and password without two-factor sign-in, for plants on Sunny Portal powered by ennexOS, added on the PVBiz Installer Platform. Monitoring only. Available on the Installer Platform today.',
   alphaess:
     'An AlphaESS Open API Developer ID (AppId) and Developer key (AppSecret), added on the PVBiz Installer Platform. Monitoring only. Available on the Installer Platform today.',
@@ -57,7 +56,7 @@ const FAQ = [
   },
   {
     q: 'Can I mix brands in one subscription?',
-    a: `Yes. A homeowner subscription covers two plants on any of the 10 brands and platforms homeowners can connect, and the Installer Platform puts a whole mixed fleet on all 18 in one view: ${BRAND_NAMES}.`,
+    a: `Yes. A homeowner subscription covers two plants on any of the 12 brands and platforms homeowners can connect, and the Installer Platform puts a whole mixed fleet on all 18 in one view: ${BRAND_NAMES}.`,
   },
   {
     q: 'My brand is not listed. Can you add it?',
@@ -145,18 +144,19 @@ const FAQ = [
         <li>
           <h3>Share the plant with PVBiz</h3>
           <p>
-            On Sunsynk or FoxESS, share the plant with admin@pvbiz.co.za. On Solarman, Deye, Solis
-            and Solar Assistant, share it with the PVBiz account shown in the app.
+            On Deye, Solis and Solar Assistant, share the plant with admin@pvbiz.co.za. On Solarman,
+            share it with the business PVBiz. PVBiz shows the steps for your app, with the address
+            to copy.
           </p>
         </li>
         <li>
           <h3>Or add your own portal login</h3>
           <p>
-            Add your portal login (or an API token, for Growatt and Victron VRM, or an AppId and
-            AppSecret, for AlphaESS) under Integrations, see every plant it can reach, and choose
-            which to sync. Atess, Huawei FusionSolar, Canadian Solar, GoodWe, Sungrow, SMA, Victron
-            VRM and AlphaESS are available on the PVBiz Installer Platform today. Passwords are
-            write-only and never shown again.
+            Sign in with the login of the app you check your solar on (or paste an API token, for
+            Growatt and Victron VRM, an API key, for FoxESS, or an AppId and AppSecret, for
+            AlphaESS), and PVBiz finds the plants it can reach. Atess, Huawei FusionSolar, Sungrow,
+            SMA, Victron VRM and AlphaESS are available on the PVBiz Installer Platform today.
+            Passwords are write-only and never shown again.
           </p>
         </li>
         <li>

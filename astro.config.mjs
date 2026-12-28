@@ -2,7 +2,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const SITE = 'https://www.pvbiz.co.za';
 
@@ -49,6 +51,46 @@ function lastmodFor(url) {
   }
 }
 
+// Sentences about connecting that the site must never publish again (I-0965). Each one sent
+// people to a step PVBiz does not have. Checked on every built page and on llms.txt.
+const RETIRED_CONNECT_WORDS = [
+  // A share goes to admin@pvbiz.co.za, or on Solarman to the business PVBiz.
+  'with the PVBiz account',
+  // A Solar Assistant site is found by its name.
+  'by its address',
+  // Deye developer keys are for installers; home owners share the plant.
+  'developer app credentials',
+  // Deye is a share with admin@pvbiz.co.za, not a business authorisation.
+  'Solarman/Deye',
+  // Nobody is asked to read an ID out of a web address.
+  'from the URL',
+  'plant URL',
+];
+
+/** @type {import('astro').AstroIntegration} */
+const connectWordsGuard = {
+  name: 'connect-words-guard',
+  hooks: {
+    'astro:build:done': ({ dir }) => {
+      const root = fileURLToPath(dir);
+      const hits = [];
+      for (const entry of readdirSync(root, { recursive: true })) {
+        const file = String(entry);
+        if (!file.endsWith('.html') && file !== 'llms.txt') continue;
+        const text = readFileSync(join(root, file), 'utf8').replace(/\s+/g, ' ').toLowerCase();
+        for (const words of RETIRED_CONNECT_WORDS) {
+          if (text.includes(words.toLowerCase())) hits.push(`${file}: "${words}"`);
+        }
+      }
+      if (hits.length > 0) {
+        throw new Error(
+          `Retired connect wording is back. Use the words of the brand's page in src/content/integrations.\n${hits.join('\n')}`
+        );
+      }
+    },
+  },
+};
+
 export default defineConfig({
   site: SITE,
   trailingSlash: 'always',
@@ -62,5 +104,6 @@ export default defineConfig({
         return item;
       },
     }),
+    connectWordsGuard,
   ],
 });
