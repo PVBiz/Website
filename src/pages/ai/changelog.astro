@@ -86,6 +86,19 @@ const supportMail = `mailto:${EMAIL}?subject=${encodeURIComponent('PVBiz AI tool
       <div class="prose">
         <h2>Changes</h2>
 
+        <h3 id="2026-12-28">28 December 2026</h3>
+        <ul>
+          <li>
+            <code>get_fleet_summary</code>: <code>open_alerts</code> now counts underperforming
+            panel optimisers once per plant, however many there are. The number can be lower than
+            before, and lower than the number of alerts <code>list_alerts</code> returns, which
+            still lists each one.
+          </li>
+          <li>
+            Field names and types are unchanged. A connected client does not have to do anything.
+          </li>
+        </ul>
+
         <h3 id="2026-12-27">27 December 2026</h3>
         <ul>
           <li>
