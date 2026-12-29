@@ -2549,7 +2549,7 @@
     },
     "/v1/plants": {
       "get": {
-        "description": "List the plants you can see, as the PVBiz Plants page shows them: name, organisation, capacity, provider, status and when data last arrived. Filter by name, status, provider or organisation. Status asleep: a plant without a battery that has shut down for the night; not a fault, and not listed under offline. Results are paginated.",
+        "description": "List the plants you can see, as the PVBiz Plants page shows them: name, organisation, capacity, provider, status, when data last arrived, and three dates: commissioned_date (when the system went into service), provider_created_date (when it was added to the monitoring portal) and data_start_date (PVBiz keeps no energy totals from before it). Filter by name, status, provider or organisation. Status asleep: a plant without a battery that has shut down for the night; not a fault, and not listed under offline. Results are paginated.",
         "operationId": "list_plants",
         "parameters": [
           {
@@ -2642,6 +2642,20 @@
                                   "null"
                                 ]
                               },
+                              "commissioned_date": {
+                                "description": "The day the system went into service, as entered by the installer (YYYY-MM-DD; it can be in the future). Used for the plant's age and, once that day has come, as the start of payback, return and tax allowance in the yield forecast. The Site Performance Index in the PVBiz app compares production with the uploaded design from this day on. It does not limit energy data: energy from before it is kept and counted in totals. null means nobody entered it; PVBiz then shows provider_created_date as the commissioned date.",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "data_start_date": {
+                                "description": "The first day PVBiz keeps energy totals for, in the plant's time zone (YYYY-MM-DD). Energy from before it was removed on purpose, so missing earlier energy is not a fault, and the first month and year can be partial. It is not the commissioning date. null means no such limit is set.",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
                               "id": {
                                 "type": "string"
                               },
@@ -2675,6 +2689,13 @@
                                   "null"
                                 ]
                               },
+                              "provider_created_date": {
+                                "description": "The day the plant was created on the monitoring provider's portal, in the plant's time zone (YYYY-MM-DD). It can be later than the day the system really went into service, so prefer commissioned_date when that is set. null means the provider does not give it.",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
                               "status": {
                                 "enum": [
                                   "online",
@@ -2701,7 +2722,10 @@
                               "provider",
                               "timezone",
                               "status",
-                              "last_data_at"
+                              "last_data_at",
+                              "commissioned_date",
+                              "provider_created_date",
+                              "data_start_date"
                             ],
                             "type": "object"
                           },
@@ -2843,7 +2867,7 @@
     },
     "/v1/plants/{plant}": {
       "get": {
-        "description": "One plant in detail: capacity, status, location (rounded to about 1 km), inverters and batteries. Give the plant id or its name.",
+        "description": "One plant in detail: capacity, status, location (rounded to about 1 km), inverters and batteries, and the same three dates as list_plants: commissioned_date, provider_created_date and data_start_date. Give the plant id or its name.",
         "operationId": "get_plant",
         "parameters": [
           {
@@ -2920,6 +2944,20 @@
                         "capacity_kwp": {
                           "type": [
                             "number",
+                            "null"
+                          ]
+                        },
+                        "commissioned_date": {
+                          "description": "The day the system went into service, as entered by the installer (YYYY-MM-DD; it can be in the future). Used for the plant's age and, once that day has come, as the start of payback, return and tax allowance in the yield forecast. The Site Performance Index in the PVBiz app compares production with the uploaded design from this day on. It does not limit energy data: energy from before it is kept and counted in totals. null means nobody entered it; PVBiz then shows provider_created_date as the commissioned date.",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "data_start_date": {
+                          "description": "The first day PVBiz keeps energy totals for, in the plant's time zone (YYYY-MM-DD). Energy from before it was removed on purpose, so missing earlier energy is not a fault, and the first month and year can be partial. It is not the commissioning date. null means no such limit is set.",
+                          "type": [
+                            "string",
                             "null"
                           ]
                         },
@@ -3029,6 +3067,13 @@
                             "null"
                           ]
                         },
+                        "provider_created_date": {
+                          "description": "The day the plant was created on the monitoring provider's portal, in the plant's time zone (YYYY-MM-DD). It can be later than the day the system really went into service, so prefer commissioned_date when that is set. null means the provider does not give it.",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
                         "status": {
                           "enum": [
                             "online",
@@ -3062,6 +3107,9 @@
                         "timezone",
                         "status",
                         "last_data_at",
+                        "commissioned_date",
+                        "provider_created_date",
+                        "data_start_date",
                         "organisation_id",
                         "location",
                         "inverters",

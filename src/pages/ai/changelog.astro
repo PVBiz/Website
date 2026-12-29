@@ -86,6 +86,32 @@ const supportMail = `mailto:${EMAIL}?subject=${encodeURIComponent('PVBiz AI tool
       <div class="prose">
         <h2>Changes</h2>
 
+        <h3 id="2026-12-29">29 December 2026</h3>
+        <ul>
+          <li>
+            <code>list_plants</code> and <code>get_plant</code> return three new fields for each
+            plant. Each is a day (YYYY-MM-DD) or empty, and its meaning is part of the tool
+            description your AI assistant reads.
+          </li>
+          <li>
+            <code>commissioned_date</code>: the day the system went into service, entered by the
+            installer. It gives the plant's age, and the Site Performance Index in the app compares
+            production with the uploaded design from this day on. Energy from before it is kept and
+            counted in totals.
+          </li>
+          <li>
+            <code>provider_created_date</code>: the day the plant was created on the monitoring
+            provider's portal. It stands in while no commissioned date has been entered.
+          </li>
+          <li>
+            <code>data_start_date</code>: PVBiz keeps no energy totals from before this day. Earlier
+            energy was removed on purpose, so it is not missing data.
+          </li>
+          <li>
+            The REST API returns the same fields. A connected client does not have to do anything.
+          </li>
+        </ul>
+
         <h3 id="2026-12-28">28 December 2026</h3>
         <ul>
           <li>
