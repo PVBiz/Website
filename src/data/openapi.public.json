@@ -4190,8 +4190,7 @@
     }
   ],
   "x-generator": {
-    "script": "scripts/generate-openapi-public.js",
-    "zod": "4.6.7"
+    "script": "scripts/generate-openapi-public.js"
   },
   "x-ratelimit": {
     "description": "See the API documentation for rate limits and quotas."
