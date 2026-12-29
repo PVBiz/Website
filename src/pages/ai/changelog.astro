@@ -108,7 +108,21 @@ const supportMail = `mailto:${EMAIL}?subject=${encodeURIComponent('PVBiz AI tool
             energy was removed on purpose, so it is not missing data.
           </li>
           <li>
-            The REST API returns the same fields. A connected client does not have to do anything.
+            Every plant now carries its unique PVBiz id. It is called <code>uid</code> in{' '}
+            <code>list_plants</code>, <code>get_plant</code>, <code>get_live_status</code>,{' '}
+            <code>get_energy</code>, <code>get_solar_forecast</code> and{' '}
+            <code>get_performance</code>, and <code>plant_uid</code> in <code>get_intraday</code>{' '}
+            and <code>get_savings</code>. The existing <code>id</code> is unique only within one
+            organisation. <code>id</code> and <code>plant_id</code> keep their meaning.
+          </li>
+          <li>
+            Wherever a tool asks for a plant, it now also accepts this unique id, next to the{' '}
+            <code>id</code> and the plant name. Use it when you work with plants from more than one
+            organisation.
+          </li>
+          <li>
+            The REST API has the same fields and accepts the same ids. A connected client does not
+            have to do anything.
           </li>
         </ul>
 

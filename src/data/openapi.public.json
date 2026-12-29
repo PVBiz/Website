@@ -1301,10 +1301,14 @@
                               },
                               "timezone": {
                                 "type": "string"
+                              },
+                              "uid": {
+                                "type": "string"
                               }
                             },
                             "required": [
                               "id",
+                              "uid",
                               "name",
                               "timezone"
                             ],
@@ -1796,10 +1800,14 @@
                               },
                               "timezone": {
                                 "type": "string"
+                              },
+                              "uid": {
+                                "type": "string"
                               }
                             },
                             "required": [
                               "id",
+                              "uid",
                               "name",
                               "timezone",
                               "start_date",
@@ -2090,10 +2098,14 @@
                               },
                               "timezone": {
                                 "type": "string"
+                              },
+                              "uid": {
+                                "type": "string"
                               }
                             },
                             "required": [
                               "id",
+                              "uid",
                               "name",
                               "timezone",
                               "pv_kw",
@@ -2347,10 +2359,14 @@
                               },
                               "timezone": {
                                 "type": "string"
+                              },
+                              "uid": {
+                                "type": "string"
                               }
                             },
                             "required": [
                               "id",
+                              "uid",
                               "name",
                               "timezone",
                               "capacity_kwp"
@@ -2711,10 +2727,15 @@
                               },
                               "timezone": {
                                 "type": "string"
+                              },
+                              "uid": {
+                                "description": "The plant's globally unique PVBiz id. id is unique only within one organisation; uid names one plant and is accepted wherever a plant is asked for.",
+                                "type": "string"
                               }
                             },
                             "required": [
                               "id",
+                              "uid",
                               "name",
                               "organisation",
                               "capacity_kwp",
@@ -3095,10 +3116,15 @@
                         },
                         "timezone": {
                           "type": "string"
+                        },
+                        "uid": {
+                          "description": "The plant's globally unique PVBiz id. id is unique only within one organisation; uid names one plant and is accepted wherever a plant is asked for.",
+                          "type": "string"
                         }
                       },
                       "required": [
                         "id",
+                        "uid",
                         "name",
                         "organisation",
                         "capacity_kwp",
@@ -3282,6 +3308,9 @@
                         "plant_id": {
                           "type": "string"
                         },
+                        "plant_uid": {
+                          "type": "string"
+                        },
                         "series": {
                           "items": {
                             "properties": {
@@ -3337,6 +3366,7 @@
                       },
                       "required": [
                         "plant_id",
+                        "plant_uid",
                         "date",
                         "timezone",
                         "interval_minutes",
@@ -3595,6 +3625,9 @@
                         "plant_id": {
                           "type": "string"
                         },
+                        "plant_uid": {
+                          "type": "string"
+                        },
                         "pricing_source": {
                           "type": [
                             "string",
@@ -3637,6 +3670,7 @@
                       },
                       "required": [
                         "plant_id",
+                        "plant_uid",
                         "month",
                         "currency",
                         "savings_total",
