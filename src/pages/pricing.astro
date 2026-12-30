@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Check from '../components/Check.astro';
 import Faq from '../components/Faq.astro';
 import Plans from '../components/Plans.astro';
-import { REGISTER, SITE, breadcrumbs, faqPage } from '../data/brands';
+import { REGISTER, REGISTER_INSTALLER, SITE, breadcrumbs, faqPage } from '../data/brands';
 
 const FAQ = [
   {
@@ -152,6 +152,9 @@ const offers = {
           </a>
           <a class="btn btn-secondary btn-lg" href="/contact/">
             Book a fleet demo
+          </a>
+          <a class="btn btn-secondary btn-lg" href={REGISTER_INSTALLER}>
+            Create an installer account
           </a>
         </div>
       </div>

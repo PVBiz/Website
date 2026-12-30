@@ -1299,6 +1299,10 @@ ol {
   margin-top: auto;
 }
 
+.plan .btn + .btn {
+  margin-top: 0.75rem;
+}
+
 .addon {
   margin-top: 1rem;
   display: grid;

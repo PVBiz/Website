@@ -98,6 +98,7 @@ export const BRAND_NAMES = BRANDS.map((b) => b.name).join(', ');
 export const SITE = 'https://www.pvbiz.co.za';
 export const APP = 'https://app.pvbiz.co.za';
 export const REGISTER = `${APP}/register`;
+export const REGISTER_INSTALLER = `${REGISTER}?for=installer`;
 export const TERMS = `${APP}/legal/terms`;
 export const EMAIL = 'info@pvbiz.co.za';
 export const PHONE = '+27 61 546 7165';
