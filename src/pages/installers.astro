@@ -11,6 +11,7 @@ import {
   INSTALLER_APPLICATION,
   PHONE,
   PHONE_TEL,
+  REGISTER_INSTALLER,
   breadcrumbs,
   faqPage,
 } from '../data/brands';
@@ -72,6 +73,9 @@ const demoMail = `mailto:${EMAIL}?subject=${encodeURIComponent('PVBiz Installer 
           <div class="hero-cta">
             <a class="btn btn-primary btn-lg" href="#demo">
               Book a demo
+            </a>
+            <a class="btn btn-secondary btn-lg" href={REGISTER_INSTALLER}>
+              Create your account
             </a>
             <a class="btn btn-secondary btn-lg" href={APP}>
               Sign in
@@ -482,6 +486,9 @@ const demoMail = `mailto:${EMAIL}?subject=${encodeURIComponent('PVBiz Installer 
         <div class="cta">
           <a class="btn btn-primary btn-lg" href={demoMail}>
             Book a demo
+          </a>
+          <a class="btn btn-secondary btn-lg" href={REGISTER_INSTALLER}>
+            Create your account
           </a>
           <a class="btn btn-secondary btn-lg" href="/contact/">
             Contact page

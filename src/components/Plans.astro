@@ -2,7 +2,7 @@
 // Plan cards shared by the home pricing summary and /pricing/. Prices are fixed per
 // currency (data attributes, never converted); ZAR is the default in the HTML.
 import Check from './Check.astro';
-import { REGISTER } from '../data/brands';
+import { REGISTER, REGISTER_INSTALLER } from '../data/brands';
 
 interface Props {
   /** Show the currency switcher and heading row. */
@@ -107,6 +107,9 @@ const { heading, intro } = Astro.props;
     </ul>
     <a class="btn btn-secondary" href="/contact/">
       Book a demo
+    </a>
+    <a class="btn btn-secondary" href={REGISTER_INSTALLER}>
+      Create your account
     </a>
   </article>
 </div>
