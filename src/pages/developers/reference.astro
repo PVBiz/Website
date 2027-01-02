@@ -41,10 +41,16 @@ const exampleCall = `curl -H "Authorization: Bearer ${exampleKey}" \\\n  https:/
       <div class="prose">
         <h2>Calling the API</h2>
         <p>
-          The base URL is <code>{spec.servers[0].url}/v1</code>. Send your key in the
-          <code>Authorization: Bearer</code> header. Successful responses look like
-          <code>{'{ "success": true, "data": … }'}</code>; errors look like
+          The base URL is <code>{spec.servers[0].url}/v1</code>. Send your key, or an access token,
+          in the <code>Authorization: Bearer</code> header. On the data routes, successful responses
+          look like <code>{'{ "success": true, "data": … }'}</code>; errors look like{' '}
           <code>{'{ "error": { "code", "message", "request_id" } }'}</code>.
+        </p>
+        <p>
+          The token endpoint, <code>POST /v1/oauth/token</code>, is different: it takes a form body,
+          authenticates with a service account's Client ID and key, and answers in the OAuth 2.0
+          format, with errors as <code>{'{ "error", "error_description" }'}</code>. See{' '}
+          <a href="/developers/#oauth">OAuth client credentials</a>.
         </p>
         <pre class="codeblock"><code>{exampleCall}</code></pre>
         <p>The key above is a placeholder and does not work.</p>

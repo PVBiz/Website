@@ -4,6 +4,9 @@ import { breadcrumbs } from '../../data/brands';
 
 const exampleKey = 'pvbiz_EXAMPLEEXAMPLEEXAMPLEEXAMPLE00';
 const exampleCall = `curl -H "Authorization: Bearer ${exampleKey}" \\\n  https://api.pvbiz.co.za/v1/plants`;
+const exampleTokenCall = `curl -u "00000000-0000-4000-8000-000000000000:pvbiz_sa_EXAMPLE…" \\\n  -d grant_type=client_credentials \\\n  https://api.pvbiz.co.za/v1/oauth/token`;
+const exampleTokenResponse = `{\n  "access_token": "pvbiz_at_EXAMPLE…",\n  "token_type": "Bearer",\n  "expires_in": 3600,\n  "scope": "pvbiz.read"\n}`;
+const exampleTokenUse = `curl -H "Authorization: Bearer pvbiz_at_EXAMPLE…" \\\n  https://api.pvbiz.co.za/v1/plants`;
 const exampleError = `{\n  "error": {\n    "code": "rate_limited",\n    "message": "Too many requests. Try again shortly.",\n    "request_id": "req-example-0001",\n    "retry_after_s": 12\n  }\n}`;
 ---
 
@@ -35,23 +38,27 @@ const exampleError = `{\n  "error": {\n    "code": "rate_limited",\n    "message
       <div class="prose">
         <h2>Overview</h2>
         <p>
-          The base URL is <code>https://api.pvbiz.co.za/v1</code>. The API answers
-          <code>GET</code> and <code>HEAD</code> requests only; any other method, including
-          <code>OPTIONS</code>, gets a 405. It sends no CORS headers, so a key cannot be used from a
-          browser page: call the API from your server. Responses are not cached (
-          <code>Cache-Control: no-store</code>) and carry an <code>X-Request-Id</code> header. Send
-          your own <code>x-request-id</code> of 8 to 64 characters (letters, digits,
-          <code>.</code>, <code>_</code> or <code>-</code>) to correlate a call with your logs.
+          The base URL is <code>https://api.pvbiz.co.za/v1</code>. The API answers <code>GET</code>{' '}
+          and <code>HEAD</code> requests only; any other method, including <code>OPTIONS</code>,
+          gets a 405. The one exception is the token endpoint, <code>POST /v1/oauth/token</code>,
+          which accepts <code>POST</code> only (see <a href="#oauth">OAuth client credentials</a>).
+          The API sends no CORS headers, so a key cannot be used from a browser page: call the API
+          from your server. Responses are not cached (<code>Cache-Control: no-store</code>) and
+          carry an <code>X-Request-Id</code> header. Send your own <code>x-request-id</code> of 8 to
+          64 characters (letters, digits, <code>.</code>, <code>_</code> or <code>-</code>) to
+          correlate a call with your logs.
         </p>
         <p>
-          A successful response looks like <code>{'{ "success": true, "data": … }'}</code>. An error
-          looks like
-          <code>{'{ "error": { "code", "message", "request_id" } }'}</code>.
+          On the data routes, a successful response looks like{' '}
+          <code>{'{ "success": true, "data": … }'}</code> and an error looks like{' '}
+          <code>{'{ "error": { "code", "message", "request_id" } }'}</code>. The token endpoint
+          answers in the OAuth 2.0 format instead.
         </p>
         <p>
-          Unknown or repeated parameters are rejected with <code>invalid_input</code>. A
-          <code>plants</code> parameter takes a comma-separated list of at most 50 plants. A call
-          covers at most 400 days, returns at most 100,000 characters and has 30 seconds to finish.
+          On the data routes, unknown or repeated parameters are rejected with{' '}
+          <code>invalid_input</code>. A <code>plants</code> parameter takes a comma-separated list
+          of at most 50 plants. A call covers at most 400 days, returns at most 100,000 characters
+          and has 30 seconds to finish.
         </p>
       </div>
     </div>
@@ -82,11 +89,12 @@ const exampleError = `{\n  "error": {\n    "code": "rate_limited",\n    "message
         <h2>Authentication</h2>
         <p>
           Send the key as <code>Authorization: Bearer &lt;key&gt;</code>. Never put a key in a URL.
-          A request whose URL carries a parameter named <code>access_token</code>,
-          <code>api_key</code>, <code>apikey</code>, <code>key</code>, <code>token</code> or
-          <code>authorization</code>, or a value shaped like a PVBiz key, is rejected with
-          <code>credential_in_url</code>. OAuth tokens and session cookies are not accepted on the
-          API.
+          A data request whose URL carries a parameter named <code>access_token</code>,{' '}
+          <code>api_key</code>, <code>apikey</code>, <code>key</code>, <code>token</code>,{' '}
+          <code>authorization</code>, <code>client_secret</code> or <code>client_assertion</code>,
+          or a value shaped like a PVBiz key or access token, is rejected with{' '}
+          <code>credential_in_url</code>. The only OAuth tokens the API accepts are the access
+          tokens from <a href="#oauth">client credentials</a>. Session cookies are not accepted.
         </p>
         <h3>Personal keys</h3>
         <p>
@@ -109,6 +117,86 @@ const exampleError = `{\n  "error": {\n    "code": "rate_limited",\n    "message
           An account has at most two live keys. A key expires after 30, 90, 180 or 365 days, and is
           shown once when it is created.
         </p>
+        <h3 id="oauth">OAuth client credentials</h3>
+        <p>
+          Some integration tools and security policies accept only OAuth 2.0 client credentials. A
+          service account supports this with the key it already has, so there is nothing to turn on.
+          The account's Client ID is the client ID and a live key of the account is the client
+          secret. The Client ID is shown under the account's name in the Service accounts panel of
+          PVBiz, and stays the same when you rotate the key. Personal keys cannot request tokens.
+        </p>
+        <p>
+          Send a <code>POST</code> to <code>https://api.pvbiz.co.za/v1/oauth/token</code> with a
+          form body (<code>application/x-www-form-urlencoded</code>) containing{' '}
+          <code>grant_type=client_credentials</code>. Give the Client ID and key either as the HTTP
+          Basic user name and password, or as <code>client_id</code> and <code>client_secret</code>{' '}
+          in the form, never both. A query string is refused. The values below are placeholders and
+          do not work.
+        </p>
+        <pre class="codeblock"><code>{exampleTokenCall}</code></pre>
+        <pre class="codeblock"><code>{exampleTokenResponse}</code></pre>
+        <p>Then send the access token in place of the key:</p>
+        <pre class="codeblock"><code>{exampleTokenUse}</code></pre>
+        <ul>
+          <li>
+            A token lasts one hour, or less if its key expires sooner. Keep it and reuse it until
+            then, and request a new one after a 401. There is no refresh token.
+          </li>
+          <li>
+            A token is an opaque string that starts with <code>pvbiz_at_</code>. Do not parse it;
+            allow for up to 255 characters.
+          </li>
+          <li>
+            Adding <code>scope=pvbiz.read</code> to the request gives a token that cannot read
+            savings and tariff figures.
+          </li>
+          <li>
+            Each token request counts as a call. A key and all its tokens share the same limits.
+          </li>
+          <li>
+            Allowed addresses apply both to the token request and to every call made with the token.
+          </li>
+          <li>
+            Whatever stops a key stops its tokens at once. A change to data areas or plants applies
+            from the next call. One token cannot be revoked on its own: revoke the key or disable
+            the account.
+          </li>
+          <li>Tokens work only on the REST API, not with AI tools.</li>
+        </ul>
+        <p>
+          Client credentials do not protect you if a key leaks: whoever holds the key can request
+          tokens, so allowed addresses, expiry and revoking remain your controls.
+        </p>
+        <p>
+          They also do not give proof of possession or asymmetric client authentication: a token
+          works for whoever holds it, the system still authenticates with a shared secret, and PVBiz
+          does not offer <code>private_key_jwt</code> or mutual TLS.
+        </p>
+        <p>
+          The token endpoint answers errors as <code>{'{ "error", "error_description" }'}</code>,
+          where <code>error</code> is a string:
+        </p>
+        <ul>
+          <li>
+            <strong>400</strong> <code>invalid_request</code>, <code>unauthorized_client</code> (the
+            key is good, but the organisation or address is refused),{' '}
+            <code>unsupported_grant_type</code>, <code>invalid_scope</code>
+          </li>
+          <li>
+            <strong>401</strong> <code>invalid_client</code>, with a{' '}
+            <code>WWW-Authenticate: Basic</code> header
+          </li>
+          <li>
+            <strong>405</strong> <code>invalid_request</code>, for any method but POST
+          </li>
+          <li>
+            <strong>429</strong> <code>rate_limited</code>, <code>quota_exceeded</code>,{' '}
+            <code>too_many_concurrent</code>, with a <code>Retry-After</code> header
+          </li>
+          <li>
+            <strong>500</strong> <code>server_error</code>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
@@ -127,14 +215,17 @@ const exampleError = `{\n  "error": {\n    "code": "rate_limited",\n    "message
         </ul>
         <p>PVBiz can set different limits for an individual organisation.</p>
         <p>
-          A request over a limit gets a 429 with the code <code>rate_limited</code> (per minute or
-          per hour),
-          <code>quota_exceeded</code> (per day) or <code>too_many_concurrent</code>. Every 429
-          carries a <code>Retry-After</code> header and the same number of seconds as
+          A data request over a limit gets a 429 with the code <code>rate_limited</code> (per minute
+          or per hour), <code>quota_exceeded</code> (per day) or <code>too_many_concurrent</code>.
+          Every 429 carries a <code>Retry-After</code> header and the same number of seconds as{' '}
           <code>retry_after_s</code> inside the <code>error</code> object. Wait that long before
           retrying.
         </p>
         <pre class="codeblock"><code>{exampleError}</code></pre>
+        <p>
+          On the token endpoint, a 429 carries the same code as the <code>error</code> string and
+          the <code>Retry-After</code> header, without <code>retry_after_s</code>.
+        </p>
         <p>
           Authenticated responses also carry <code>RateLimit-Policy</code> and
           <code>RateLimit</code> headers, following
@@ -152,8 +243,11 @@ const exampleError = `{\n  "error": {\n    "code": "rate_limited",\n    "message
       <div class="prose">
         <h2>Errors</h2>
         <p>
-          The <code>code</code> in the error body is stable; the <code>message</code> is for people
-          and may be reworded. Quote the <code>request_id</code> when you contact support.
+          These are the errors of the data routes; the token endpoint's are listed under{' '}
+          <a href="#oauth">OAuth client credentials</a>. The <code>code</code> in the error body is
+          stable; the <code>message</code> is for people and may be reworded. Quote the{' '}
+          <code>request_id</code> when you contact support (on the token endpoint, the{' '}
+          <code>X-Request-Id</code> header).
         </p>
         <ul>
           <li>

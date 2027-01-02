@@ -31,17 +31,76 @@
           "error"
         ],
         "type": "object"
+      },
+      "OAuthError": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "error_description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error",
+          "error_description"
+        ],
+        "type": "object"
+      },
+      "OAuthToken": {
+        "properties": {
+          "access_token": {
+            "description": "Opaque; do not parse it. For example pvbiz_at_EXAMPLE.",
+            "maxLength": 255,
+            "pattern": "^pvbiz_at_",
+            "type": "string"
+          },
+          "expires_in": {
+            "description": "Seconds the token lasts: 3600, less when the key expires sooner.",
+            "type": "integer"
+          },
+          "scope": {
+            "description": "Space-separated scopes of the token.",
+            "type": "string"
+          },
+          "token_type": {
+            "const": "Bearer"
+          }
+        },
+        "required": [
+          "access_token",
+          "token_type",
+          "expires_in",
+          "scope"
+        ],
+        "type": "object"
       }
     },
     "securitySchemes": {
       "bearer": {
         "scheme": "bearer",
         "type": "http"
+      },
+      "clientBasic": {
+        "scheme": "basic",
+        "type": "http"
+      },
+      "oauth2": {
+        "flows": {
+          "clientCredentials": {
+            "scopes": {
+              "pvbiz.financial.read": "Read savings and tariff data",
+              "pvbiz.read": "Read plant, energy and alert data"
+            },
+            "tokenUrl": "https://api.pvbiz.co.za/v1/oauth/token"
+          }
+        },
+        "type": "oauth2"
       }
     }
   },
   "info": {
-    "description": "Read-only REST API over the PVBiz capabilities. Send the key in the Authorization header only. Rate limits and quotas are described in the API documentation.",
+    "description": "Read-only REST API over the PVBiz capabilities. Send the key in the Authorization header only (the token endpoint also accepts it as a form field). Rate limits and quotas are described in the API documentation.",
     "title": "PVBiz public API",
     "version": "1.0.0"
   },
@@ -2249,6 +2308,113 @@
           }
         ],
         "summary": "Get live status"
+      }
+    },
+    "/v1/oauth/token": {
+      "post": {
+        "description": "For service accounts only; personal keys cannot request tokens. The client ID is the service account ID and the client secret is a live key of that account. Send them with HTTP Basic authentication, or as the client_id and client_secret form fields, never both. Parameters go in the form body; a query string is refused. The access token works on the REST API only: send it as a bearer token, reuse it until it expires and request a new one after a 401. There is no refresh token. Revoking the key or disabling the account stops its tokens. Each token request counts against the rate limits and quotas.",
+        "operationId": "oauth_token",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "properties": {
+                  "client_id": {
+                    "description": "Service account ID. Only needed without HTTP Basic.",
+                    "type": "string"
+                  },
+                  "client_secret": {
+                    "description": "Service account key. Only without HTTP Basic.",
+                    "type": "string"
+                  },
+                  "grant_type": {
+                    "enum": [
+                      "client_credentials"
+                    ],
+                    "type": "string"
+                  },
+                  "scope": {
+                    "description": "Space-separated scopes the account holds. Omit for all of them: pvbiz.read, pvbiz.financial.read.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "grant_type"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthToken"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthError"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_request, unauthorized_client, unsupported_grant_type, invalid_scope"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthError"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_client"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthError"
+                }
+              }
+            },
+            "description": "Error. Codes: invalid_request"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthError"
+                }
+              }
+            },
+            "description": "Error. Codes: rate_limited, quota_exceeded, too_many_concurrent. Retry-After gives the seconds to wait"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthError"
+                }
+              }
+            },
+            "description": "Error. Codes: server_error"
+          }
+        },
+        "security": [
+          {
+            "clientBasic": []
+          }
+        ],
+        "summary": "Get an access token (OAuth 2.0 client credentials)"
       }
     },
     "/v1/openapi.json": {
