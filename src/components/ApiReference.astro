@@ -37,6 +37,7 @@ interface Operation {
   summary?: string;
   description?: string;
   parameters?: Parameter[];
+  requestBody?: { content?: Record<string, { schema?: Schema }> };
   responses?: Record<string, Response>;
   security?: object[];
 }
@@ -136,6 +137,11 @@ const operations = Object.entries(spec.paths).flatMap(([path, methods]) =>
         description: op.description ?? '',
         keyless: (op.security ?? []).length === 0,
         parameters: op.parameters ?? [],
+        formFields: flatten(
+          op.requestBody?.content?.['application/x-www-form-urlencoded']?.schema,
+          '',
+          true
+        ),
         fields: flatten(ok, '', true),
         errors,
       },
@@ -197,6 +203,35 @@ const operations = Object.entries(spec.paths).flatMap(([path, methods]) =>
                   </tr>
                 );
               })}
+            </tbody>
+          </table>
+        </>
+      )}
+
+      {op.formFields.length > 0 && (
+        <>
+          <h3>Form fields</h3>
+          <p>
+            Sent in the request body as <code>application/x-www-form-urlencoded</code>.
+          </p>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Field</th>
+                <th scope="col">Type</th>
+                <th scope="col">Required</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {op.formFields.map((field) => (
+                <tr>
+                  <td>{field.path}</td>
+                  <td>{field.type}</td>
+                  <td>{field.required ? 'yes' : 'no'}</td>
+                  <td>{field.note}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </>
